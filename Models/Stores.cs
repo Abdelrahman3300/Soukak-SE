@@ -8,7 +8,7 @@ namespace graduation.Models
         public string? Name { get; set; }
         public string? PhoneNumber { get; set; }
         public string? Email { get; set; }
-        public string? IconLocation { get; set; }
+        public string? LinkLocation { get; set; }
         public string? Description { get; set; }
         public string? TaxNumber { get; set; }
 

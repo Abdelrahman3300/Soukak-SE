@@ -18,6 +18,21 @@ public class HomeController : Controller
         return View();
     }
 
+    public IActionResult Login()
+    {
+        return View("~/Views/Login/Login.cshtml");
+    }
+
+    public IActionResult StoreSign()
+    {
+        return View("~/Views/Login/StoreSign.cshtml");
+    }
+
+    public IActionResult UserSign()
+    {
+        return View("~/Views/Login/UserSign.cshtml");
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

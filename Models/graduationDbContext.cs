@@ -14,6 +14,7 @@ namespace graduation.Models
         public DbSet<Reviews> Reviews { get; set; }
         public DbSet<graduation.Models.Customers> Customers { get; set; } = default!;
         public DbSet<graduation.Models.Locations> Locations { get; set; } = default!;
+        public DbSet<graduation.Models.Users> Users { get; set; } = default!;
         // Add other DbSets as needed
     }
 }

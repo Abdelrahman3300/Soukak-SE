@@ -158,44 +158,46 @@ namespace graduation.Controllers
         {
             if (string.IsNullOrEmpty(searchString))
             {
-                return View("Index", _context.Products.ToList());
+                var allProducts = await _context.Products.ToListAsync();
+                return View("Index", allProducts);
             }
-            var products = _context.Products
-                .Where(p => p.Name.Contains(searchString) || p.Description.Contains(searchString))
-                .ToList();
+            var products = await _context.Products
+                .Where(p => (p.Name != null && p.Name.Contains(searchString)) ||
+                            (p.Description != null && p.Description.Contains(searchString)))
+                .ToListAsync();
             return View("Index", products);
         }
 
         public async Task<IActionResult> FilterByCategory(int categoryId)
         {
-            var products = _context.Products
-                .Where(p => p.Category.Any(c => c.Id == categoryId))
-                .ToList();
+            var products = await _context.Products
+                .Where(p => p.Category != null && p.Category.Any(c => c.Id == categoryId))
+                .ToListAsync();
             return View("Index", products);
         }
         //Get by Price
         public async Task<IActionResult> FilterByPrice(decimal minPrice, decimal maxPrice)
         {
-            var products = _context.Products
+            var products = await _context.Products
                 .Where(p => p.Price >= minPrice && p.Price <= maxPrice)
                 .OrderBy(p => p.Price)
-                .ToList();
+                .ToListAsync();
             return View("Index", products);
         }
-        // Get products by average review rating
+        // Get products by review rating
         public async Task<IActionResult> FilterByRate(double minRate)
         {
-            var products = _context.Products
+            var products = await _context.Products
                 .Where(p => p.Reviews != null && p.Reviews.Any())
                 .Select(p => new
                 {
                     Product = p,
-                    AvgRating = p.Reviews.Average(r => r.Rating)
+                    AvgRating = p.Reviews != null && p.Reviews.Any() ? p.Reviews.Average(r => r.Rating) : 0
                 })
-                .Where(x => x.AvgRating >= minRate )
+                .Where(x => x.AvgRating >= minRate)
                 .OrderByDescending(x => x.AvgRating)
                 .Select(x => x.Product)
-                .ToList();
+                .ToListAsync();
 
             return View("Index", products);
         }
