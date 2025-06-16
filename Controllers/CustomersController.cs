@@ -1,4 +1,4 @@
-﻿using System;
+﻿    using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -43,7 +43,7 @@ namespace graduation.Controllers
         }
 
         // GET: Customers/Create
-        public IActionResult Create()
+        public IActionResult Signup()
         {
             return View();
         }
@@ -53,7 +53,7 @@ namespace graduation.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Email,PhoneNumber,CreatedAt,UpdatedAt,User")] Customers customers)
+        public async Task<IActionResult> Signup([Bind("Id,Name,Email,PhoneNumber,CreatedAt,UpdatedAt,User")] Customers customers)
         {
             if (ModelState.IsValid)
             {
@@ -147,10 +147,50 @@ namespace graduation.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-
+        // check if the customer exists
         private bool CustomersExists(int id)
         {
             return _context.Customers.Any(e => e.Id == id);
         }
+
+        // GET: Customers/Login
+        public IActionResult Login()
+        {
+            return View();
+
+        }
+        // POST: Customers/Login
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(string email, string password)
+        {
+            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+            {
+                ModelState.AddModelError(string.Empty, "Email and password are required.");
+                return View();
+            }
+
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == email && u.Password == password);
+
+            if (user == null)
+            {
+                ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                return View();
+            }
+
+            // Set authentication cookie or session here as needed for your app
+            // Example: HttpContext.Session.SetString("UserId", user.Id.ToString());
+
+            return RedirectToAction("Index", "Customers");
+        }
+
+        // GET: Customers/Register
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+
     }
 }

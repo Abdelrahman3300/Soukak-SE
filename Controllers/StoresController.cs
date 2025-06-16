@@ -42,18 +42,16 @@ namespace graduation.Controllers
             return View(stores);
         }
 
-        // GET: Stores/Create
-        public IActionResult Create()
+        // GET: Stores/Signup
+        public IActionResult Signup()
         {
             return View();
         }
 
-        // POST: Stores/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: Stores/Signup
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,PhoneNumber,Email,IconLocation,Description,TaxNumber")] Stores stores)
+        public async Task<IActionResult> Create([Bind("Id,Name,PhoneNumber,Email,LinkLocation,Description,TaxNumber,Password")] Stores stores)
         {
             if (ModelState.IsValid)
             {
@@ -81,11 +79,9 @@ namespace graduation.Controllers
         }
 
         // POST: Stores/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,PhoneNumber,Email,IconLocation,Description,TaxNumber")] Stores stores)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,PhoneNumber,Email,LinkLocation,Description,TaxNumber,Password")] Stores stores)
         {
             if (id != stores.Id)
             {
@@ -152,6 +148,7 @@ namespace graduation.Controllers
         {
             return _context.Stores.Any(e => e.Id == id);
         }
+
         //Get: Stores/Search
         public async Task<IActionResult> Search(string searchString)
         {
@@ -179,6 +176,38 @@ namespace graduation.Controllers
                 .Where(s => s.Locations.Any(l => l.Id == locationId))
                 .ToList();
             return View("Index", stores);
+        }
+
+        // GET: Stores/Login
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        // POST: Stores/Login
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(string email, string password)
+        {
+            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+            {
+                ModelState.AddModelError(string.Empty, "Email and Password are required.");
+                return View();
+            }
+
+            var store = await _context.Stores
+                .FirstOrDefaultAsync(s => s.Email == email && s.Password == password);
+
+            if (store == null)
+            {
+                ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                return View();
+            }
+
+            // TODO: Set authentication cookie/session as needed
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

@@ -11,6 +11,7 @@ namespace graduation.Models
         public string? LinkLocation { get; set; }
         public string? Description { get; set; }
         public string? TaxNumber { get; set; }
+        public string? Password { get; set; }
 
         // Navigation properties
         public ICollection<Products>? Products { get; set; }

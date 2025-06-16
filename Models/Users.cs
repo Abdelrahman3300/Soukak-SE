@@ -1,25 +1,24 @@
-﻿using System.Security.Cryptography;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace graduation.Models
 {
-    public class Users
+    public class User
     {
         public int Id { get; set; }
-        public string? Type { get; set; }
+
+        [Required]
+        [EmailAddress]
         public string? Email { get; set; }
+
+        [Required]
         public string? Password { get; set; }
+
+        [Required]
+        public string? Type { get; set; } // "Customer" or "Store"
 
         public void SetType(string type)
         {
-            if (type == "admin" || type == "customer" || type == "store")
-            {
-                Type = type;
-            }
-            else
-            {
-                throw new ArgumentException("Type must be 'admin', 'customer', or 'store'.");
-            }
+            Type = type;
         }
 
         public void SetPassword(string plainPassword)
@@ -29,10 +28,11 @@ namespace graduation.Models
 
         private static string HashPassword(string password)
         {
-            using (var sha256 = SHA256.Create())
+            // Simple hash for demonstration (replace with a secure hash in production)
+            using (var sha = System.Security.Cryptography.SHA256.Create())
             {
-                var bytes = Encoding.UTF8.GetBytes(password);
-                var hash = sha256.ComputeHash(bytes);
+                var bytes = System.Text.Encoding.UTF8.GetBytes(password);
+                var hash = sha.ComputeHash(bytes);
                 return Convert.ToBase64String(hash);
             }
         }
