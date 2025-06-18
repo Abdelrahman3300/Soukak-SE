@@ -22,7 +22,10 @@ namespace graduation.Controllers
         // GET: Products
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Products.ToListAsync());
+            var productsWithReviews = await _context.Products
+    .Include(p => p.Reviews)
+    .ToListAsync();
+            return View(productsWithReviews);
         }
 
         // GET: Products/Details/5

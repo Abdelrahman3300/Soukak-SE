@@ -4,68 +4,74 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - graduation</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/graduation.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">graduation</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Stores" asp-action="Index">Stores</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Login">Login</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="StoreSign">Store Sign-up</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="UserSign">Customer Sign-up</a>
-                        </li>
-                    </ul>
+    <!-- ✅ Custom Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <!-- Left Side Links -->
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link active" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="nav-link" asp-controller="Products" asp-action="Index">Shop</a>
+                    <a class="nav-link" asp-controller="Home" asp-action="About">About</a>
+                    <a class="nav-link" asp-controller="Home" asp-action="Contact">Contact</a>
                 </div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
+
+            <!-- Search Bar -->
+            <form class="d-flex me-auto" role="search">
+                <input class="form-control me-4" type="search" placeholder="Search" aria-label="Search" style="width: 300px;">
+                <button class="btn btn-outline-dark" type="submit">Search</button>
+            </form>
+
+            <!-- Right Side Auth Links -->
+            <div class="collapse navbar-collapse justify-content-end">
+                <div class="navbar-nav">
+                    <a class="btn nav-link bg-warning" asp-controller="Home" asp-action="Login">Login</a>
+                    <a class="nav-link" asp-controller="Home" asp-action="UserSign">Register</a>
+                </div>
+            </div>
+
+            <!-- Navbar Toggler for Mobile -->
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                    aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Optional yellow separator -->
+    <nav class="bg-warning" style="height: 50px;"></nav>
+
+    <!-- Breadcrumb / Page Label -->
+    <a asp-controller="Products" asp-action="Index" class="navbar-brand d-flex align-items-center">
+        <img src="~/images/home.png" alt="Home" style="width: 30px; height: 30px; margin-left: 40px; margin-top: 20px;">
+        <img src="~/images/right-arrow.png" alt="Arrow" style="width: 30px; height: 30px; margin-left: 5px; margin-top: 20px;">
+        <h6 style="margin-left: 10px; margin-top: 20px;">Search Product</h6>
+    </a>
+
+    <!-- View Content -->
+    <div class="container mt-4">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <!-- Footer -->
+    <footer class="border-top footer text-muted mt-5">
         <div class="container">
-            &copy; 2025 - graduation - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2025 - graduation - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
+
+    <!-- Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-    <script src="~/js/bootstrap.min.js"></script>
-    <script src="~/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/jquery-3.4.1.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
