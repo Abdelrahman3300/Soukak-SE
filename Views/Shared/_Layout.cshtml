@@ -13,27 +13,26 @@
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
             <!-- Left Side Links -->
-            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                <div class="navbar-nav">
-                    <a class="nav-link active" asp-controller="Home" asp-action="Index">Home</a>
-                    <a class="nav-link" asp-controller="Products" asp-action="Index">Shop</a>
-                    <a class="nav-link" asp-controller="Home" asp-action="About">About</a>
-                    <a class="nav-link" asp-controller="Home" asp-action="Contact">Contact</a>
-                </div>
+            <div class="navbar-nav">
+                <a class="nav-link active" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="nav-link" asp-controller="Products" asp-action="Index">Shop</a>
+                <a class="nav-link" asp-controller="Home" asp-action="About">About</a>
+                <a class="nav-link" asp-controller="Home" asp-action="Contact">Contact</a>
             </div>
 
-            <!-- Search Bar -->
-            <form class="d-flex me-auto" role="search">
-                <input class="form-control me-4" type="search" placeholder="Search" aria-label="Search" style="width: 300px;">
+            <!-- 🔍 Centered Search Bar -->
+            <form class="d-flex mx-auto" role="search" style="max-width: 400px;">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
                 <button class="btn btn-outline-dark" type="submit">Search</button>
             </form>
 
-            <!-- Right Side Auth Links -->
-            <div class="collapse navbar-collapse justify-content-end">
-                <div class="navbar-nav">
-                    <a class="btn nav-link bg-warning" asp-controller="Home" asp-action="Login">Login</a>
-                    <a class="nav-link" asp-controller="Home" asp-action="UserSign">Register</a>
-                </div>
+            <!-- Right Side Profile + Logout -->
+            <div class="d-flex align-items-center">
+                <img src="~/images/store-logo.jpg" alt="Store Logo" style="width:40px; height:40px; object-fit:cover; border-radius:50%; margin-right:10px;">
+                <span class="fw-bold text-dark">Store Name</span>
+                <form asp-area="" asp-controller="Home" asp-action="Logout" method="post" class="ms-3 mb-0">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                </form>
             </div>
 
             <!-- Navbar Toggler for Mobile -->

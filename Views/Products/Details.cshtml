@@ -1,22 +1,30 @@
 ﻿@model graduation.Models.Products
 
-
 <div class="container mt-5" id="product-view-container">
     <div class="row">
         <!-- Product Image -->
         <div class="col-md-5">
             <img src="@Model.ImageUrl" class="img-fluid" alt="@Model.Name" style="width: 400px; height: 400px;" />
-            <div class="d-flex mt-3">
-               
-            </div>
         </div>
 
         <!-- Product Details -->
         <div class="col-md-6">
             <h5 class="card-title">@Model.Name</h5>
             <p class="card-text">@Model.Description</p>
+            <p><strong>Price:</strong> $@Model.Price</p>
 
-         
+            <!-- Ranking (based on average review rating) -->
+            @{
+                var averageRating = Model.Reviews != null && Model.Reviews.Any()
+                ? (int)Math.Round(Model.Reviews.Average(r => r.Rating))
+                : 0;
+            }
+            <div class="mb-3">
+                <strong>Average Rating:</strong>
+                <span class="text-warning">
+                    @Html.Raw(new string('★', averageRating) + new string('☆', 5 - averageRating))
+                </span>
+            </div>
 
             <!-- Buttons -->
             <div class="mb-3">
@@ -25,7 +33,26 @@
                 <a href="#" class="btn btn-secondary">Add to Favorites</a>
             </div>
 
-           
+            <!-- Comments -->
+            <div class="mb-3">
+                <strong>Reviews:</strong>
+                <ul class="list-group">
+                    @if (Model.Reviews != null && Model.Reviews.Any())
+                    {
+                        foreach (var review in Model.Reviews)
+                        {
+                            <li class="list-group-item">
+                                <strong>@review.Rating/5</strong> - @review.Comment<br />
+                                <small class="text-muted">Posted: @review.CreatedAt.ToShortDateString()</small>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="list-group-item text-muted">No reviews yet.</li>
+                    }
+                </ul>
+            </div>
         </div>
     </div>
 </div>

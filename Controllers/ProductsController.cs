@@ -32,6 +32,16 @@ namespace graduation.Controllers
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
+                return NotFound();
+
+            var product = await _context.Products
+                .Include(p => p.Reviews)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (product == null)
+                return NotFound();
+
+            if (id == null)
             {
                 return NotFound();
             }
