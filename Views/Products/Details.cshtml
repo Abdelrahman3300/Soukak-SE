@@ -13,7 +13,7 @@
             <p class="card-text">@Model.Description</p>
             <p><strong>Price:</strong> $@Model.Price</p>
 
-            <!-- Ranking (based on average review rating) -->
+            <!-- Average Rating -->
             @{
                 var averageRating = Model.Reviews != null && Model.Reviews.Any()
                 ? (int)Math.Round(Model.Reviews.Average(r => r.Rating))
@@ -26,14 +26,14 @@
                 </span>
             </div>
 
-            <!-- Buttons -->
+            <!-- Action Buttons -->
             <div class="mb-3">
                 <a href="#" class="btn bg-warning">Contact</a>
                 <a href="#" class="btn btn-secondary">Add to Cart</a>
                 <a href="#" class="btn btn-secondary">Add to Favorites</a>
             </div>
 
-            <!-- Comments -->
+            <!-- Reviews List -->
             <div class="mb-3">
                 <strong>Reviews:</strong>
                 <ul class="list-group">
@@ -52,6 +52,33 @@
                         <li class="list-group-item text-muted">No reviews yet.</li>
                     }
                 </ul>
+            </div>
+
+            <!-- Review Form -->
+            <div class="mt-4">
+                <h5>Leave a Review</h5>
+                <form asp-controller="Reviews" asp-action="Add" method="post">
+                    <input type="hidden" name="ProductsId" value="@Model.Id" />
+                    <input type="hidden" name="CustomerId" value="1" /> <!-- TEMP: Replace with real CustomerId -->
+
+                    <div class="mb-3">
+                        <label for="Rating">Rating (1–5)</label>
+                        <select class="form-control" name="Rating" required>
+                            <option value="">Choose rating</option>
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <option value="@i">@i</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Comment">Comment</label>
+                        <textarea class="form-control" name="Comment" rows="3" placeholder="Write your review..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                </form>
             </div>
         </div>
     </div>
