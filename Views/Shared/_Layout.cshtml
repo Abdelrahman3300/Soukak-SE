@@ -6,8 +6,9 @@
     <title>@ViewData["Title"] - graduation</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/fonts/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/graduation.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
 </head>
 <body>
     <header>
@@ -49,16 +50,95 @@
             </div>
         </nav>
     </header>
-    <div class="container">
+    <div class="">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - graduation - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
+    <div class="clr"></div>
+
+    <footer class="border-top text-muted">
+
+        <section class="About us  about  mt-5">
+            <div class="container">
+                <div class="row">
+                    <div class=" col-lg-3">
+                        <h3> About us </h3>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis iure enim minima tempora odio
+                            accusamus ullam inventore,
+                            laudantium dicta eos fugit sint recusandae quo repudiandae! Minus ipsam aut aperiam. Placeat?
+                        </p>
+                    </div>
+
+                    <div class=" col-lg-3">
+                        <h3> Information </h3>
+
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis iure enim minima tempora odio
+                            accusamus ullam inventore,
+                            laudantium dicta eos fugit sint recusandae quo repudiandae! Minus ipsam aut aperiam. Placeat?
+                        </p>
+
+                    </div>
+
+                    <div class=" col-lg-3">
+                        <h3> Latest Tweets </h3>
+                        <p>
+                            Loredfswlkssit@mail.com
+                        </p>
+                    </div>
+
+                    <div class=" col-lg-3">
+                        <h3> OUR CONTACTS </h3>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis iure enim minima tempora odio
+                            accusamus ullam inventore,
+                            laudantium dicta eos fugit sint recusandae quo repudiandae! Minus ipsam aut aperiam. Placeat?
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section class="footer">
+            <div class="container">
+                <div class="row social-media">
+                    <div class="col-xl-6 col-lg-6 col-md-6 icons">
+                        <a href="#"> <i class="fab fa-facebook-f"></i> </a>
+                        <a href="#"> <i class="fa-brands fa-square-x-twitter"></i> </a>
+                        <a href="#"> <i class="fa-brands fa-instagram"></i> </a>
+                        <a href="#"> <i class="fa-brands fa-youtube"></i> </a>
+                        <a href="#"> <i class="fa-solid fa-copyright"></i> </a>
+                        <a href="#"> <i class="fa-sharp-duotone fa-light fa-thumbs-up"></i> </a>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6 Subscribe">
+                        <div class="row">
+                            <div class="col-xl-3 col-lg-3 col-md-3">
+                                <button class="btn btn-warning-light" type="submit">Newsletter</button>
+                            </div>
+                            <div class="col">
+                                <form class="d-flex ml-auto">
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" placeholder="yourmail@mail.com" aria-label="email">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-warning" type="button">
+                                                Subscribe
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

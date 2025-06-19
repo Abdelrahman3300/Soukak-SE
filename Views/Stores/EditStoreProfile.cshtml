@@ -1,0 +1,160 @@
+﻿@model graduation.Models.Stores
+
+@{
+    ViewData["Title"] = "Edit Store Profile";
+}
+
+<div class="pt-2">
+
+    <div class="cover">
+        <div class="breadcrumb-main">
+            <div class="container">
+                <div class="breadcrumb-container">
+                    <h1 class="page-title"> Edit Store Profile </h1>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="javascript:void(0);">
+                                <i class="fa fa-home"></i>
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a asp-action="Index" asp-controller="Home">
+                                Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a asp-action="StoreProfile" asp-controller="Stores">
+                                Store Profile
+                            </a>
+                        </li>
+                        <li class="#">
+                            <a href="javascript:void(0);">
+                                Profile
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<section class="servicess ">
+    <div class="container profile">
+        <form asp-action="EditStoreProfile" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row edit-profile">
+                <div class="col-xl-6 col-lg-6 col-md-6  mt-1">
+                    <div class="row text-left">
+                        <p class="col-xl-3 col-lg-3 col-md-3">
+                            <img src="~/images/default-user.png" class="profile-img">
+                        </p>
+
+                        <div class="col-xl col-lg col-md mb-3">
+                            <label class="form-label"></label>
+                            <input class="form-control profile-file-upload" type="file" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6  mt-1 text-right">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-save" aria-hidden="true"></i>
+                        Save
+                    </button>
+
+                    <a asp-action="StoreProfile" asp-controller="Stores" class="btn btn-light">
+                        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                        Back
+                    </a>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                        <label>Full Name:</label>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                        <input type="text" class="form-control" asp-for="Name" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                        <label>Nick Name:</label>
+                        <input type="text" class="form-control" placeholder="Nick Name">
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                        <label>Country:</label>
+                        <select class="form-select">
+                            <option value="">Select Country</option>
+                            <option value="eg">Egypt</option>
+                        </select>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                        <label>Email:</label>
+                        @* <span class="error text-danger d-none" id="invalid_email"> Email is not Valid! </span> *@
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                        <input type="email" asp-for="Email" class="form-control" placeholder="email@example.com" required>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                        <label>Language:</label>
+                        <select class="form-select">
+                            <option value="">Select Language</option>
+                            <option value="en">English</option>
+                            <option value="ar">English</option>
+                        </select>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                        <label>Mobile:</label>
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        <input type="text" class="form-control" asp-for="PhoneNumber" placeholder="Mobile">
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                        <label>Tax Number:</label>
+                        <span asp-validation-for="TaxNumber" class="text-danger"></span>
+                        <input type="text" class="form-control" asp-for="TaxNumber" placeholder="Tax Number">
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                        <label>Register Number:</label>
+                        <input type="text" class="form-control" placeholder="Register Number">
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                        <label>Description:</label>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                        <textarea class="form-control" asp-for="Description" rows="3" placeholder="Description"></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+        </form>
+    </div>
+</section>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+
+    <script>
+        $(document).ready(() => {
+          $(".profile-file-upload").change(function (e) {
+            var file = $(this).get(0).files[0];
+            if (file) {
+              var reader = new FileReader();
+              reader.onload = function () {
+                $(".profile-img").attr("src", reader.result);
+              }
+              reader.readAsDataURL(file);
+            }
+          });
+        });
+    </script>
+}

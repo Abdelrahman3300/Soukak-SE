@@ -2,44 +2,67 @@
     ViewData["Title"] = "Home Page";
 }
 
-<html>
 
-<head>
+<section class="nav-head nav bar bg-white pt-3  pb-3">
+    <div class="container-fluid">
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <nav class="navbar navbar-expand-lg bg-body-light">
+            <div class="container-fluid">
 
-    <link href="~/lib/bootstrap.min.css" rel="stylesheet">
+                <a class="navbar-brand" href="#">
+                    <img src="~/images/bootstrap-solid.svg" width="30" height="30" alt="">
+                </a>
 
-    <!-- <link rel="stylesheet" href="css/all.min.css"> -->
-    <link rel="stylesheet" href="~/css/Home.css">
-    <link rel="stylesheet" href="~/lib/fontawesome-free/css/all.min.css">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
-    <title> Icons</title>
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item active-nav">
+                            <a class="nav-link" href="#">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Find</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Stores</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">About</a>
+                        </li>
+                    </ul>
 
-</head>
+                    <form class="d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
 
-<body>
 
-    <section class="nav-head nav bar bg-white pt-3  pb-3">
+    </div>
+</section>
+
+
+<div class="pt-2">
+    <section class="main-nav nav bar pt-2">
         <div class="container-fluid">
 
             <nav class="navbar navbar-expand-lg bg-body-light">
                 <div class="container-fluid">
-
-                    <a class="navbar-brand" href="#">
-                        <img src="images/bootstrap-solid.svg" width="30" height="30" alt="">
-                    </a>
-
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                            aria-label="Toggle navigation">
+                    <a class="navbar-brand" href="#"> Rtails Navigator </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#rtailsNavigator"
+                            aria-controls="rtailsNavigator" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <div class="collapse navbar-collapse" id="rtailsNavigator">
 
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li class="nav-item active-nav">
+                            <li class="nav-item">
                                 <a class="nav-link" href="#">Home</a>
                             </li>
                             <li class="nav-item">
@@ -53,419 +76,287 @@
                             </li>
                         </ul>
 
-                        <form class="d-flex" role="search">
-                            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                            <button class="btn btn-outline-success" type="submit">Search</button>
-                        </form>
+
                     </div>
                 </div>
             </nav>
 
-
         </div>
     </section>
 
+    <!-- Carousel -->
 
-    <div class="pt-2">
-        <section class="main-nav nav bar pt-2">
-            <div class="container-fluid">
-
-                <nav class="navbar navbar-expand-lg bg-body-light">
-                    <div class="container-fluid">
-                        <a class="navbar-brand" href="#"> Rtails Navigator </a>
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#rtailsNavigator"
-                                aria-controls="rtailsNavigator" aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-                        <div class="collapse navbar-collapse" id="rtailsNavigator">
-
-                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                                <li class="nav-item">
-                                    <a class="nav-link" href="#">Home</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="#">Find</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="#">Stores</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="#">About</a>
-                                </li>
-                            </ul>
-
-
-                        </div>
-                    </div>
-                </nav>
-
-            </div>
-        </section>
-
-        <!-- Carousel -->
-
-        <div id="carouselApp" class="main-carousel carousel slide w-100 pt-3" data-bs-ride="carousel"
-             data-bs-interval="3000">
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#carouselApp" data-bs-slide-to="0" class="active"></button>
-                <button type="button" data-bs-target="#carouselApp" data-bs-slide-to="1"></button>
-                <button type="button" data-bs-target="#carouselApp" data-bs-slide-to="2"></button>
-            </div>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img class="d-block w-100" src="images/1.jpg" alt="First slide">
-                </div>
-                <div class="carousel-item">
-                    <img class="d-block w-100" src="images/2.jpg" alt="Second slide">
-                </div>
-                <div class="carousel-item">
-                    <img class="d-block w-100" src="images/3.jpg" alt="Third slide">
-                </div>
-            </div>
-            <button class="carousel-control-prev" data-bs-target="#carouselApp" type="button" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" data-bs-target="#carouselApp" type="button" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
+    <div id="carouselApp" class="main-carousel carousel slide w-100 pt-3" data-bs-ride="carousel"
+         data-bs-interval="3000">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselApp" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselApp" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselApp" data-bs-slide-to="2"></button>
         </div>
-
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img class="d-block w-100" src="~/images/1.jpg" alt="First slide">
+            </div>
+            <div class="carousel-item">
+                <img class="d-block w-100" src="~/images/2.jpg" alt="Second slide">
+            </div>
+            <div class="carousel-item">
+                <img class="d-block w-100" src="~/images/3.jpg" alt="Third slide">
+            </div>
+        </div>
+        <button class="carousel-control-prev" data-bs-target="#carouselApp" type="button" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" data-bs-target="#carouselApp" type="button" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
     </div>
 
+</div>
 
-    <div class="search-form">
-        <form role="search" method="get">
-            <div class="input-group mb-3">
-                <input type="text" class="form-control" placeholder="search">
-                <div class="input-group-prepend">
-                    <button type="submit" class="btn btn-warning rounded-0">
-                        <i class="fas fa-search"></i>
-                    </button>
+
+<div class="search-form">
+    <form role="search" method="get">
+        <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="search">
+            <div class="input-group-prepend">
+                <button type="submit" class="btn btn-warning rounded-0">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<section class="servicess ">
+    <!--text-center bg-warning -->
+    <div class="container ">
+        <!--     bg-info   -->
+        <h3>New Arrivals</h3>
+        <div class="row">
+
+            <!--col-xl-3 col-lg-4 col-md-6 col-sm-12-->
+
+            <div class="col-xl col-lg col-md-6">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/services.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="price row">
+                        <h5 class="col"> 29.99 </h5>
+                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
+                    </div>
                 </div>
             </div>
-        </form>
+
+            <div class="col-xl col-lg col-md-6">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/services.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="price row">
+                        <h5 class="col"> 29.99 </h5>
+                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl col-lg col-md-6">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/services.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="price row">
+                        <h5 class="col"> 29.99 </h5>
+                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl col-lg col-md-6">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/services.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="price row">
+                        <h5 class="col"> 29.99 </h5>
+                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl col-lg col-md-6">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/services.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="price row">
+                        <h5 class="col"> 29.99 </h5>
+                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
+</section>
 
-    <section class="servicess ">
-        <!--text-center bg-warning -->
-        <div class="container ">
-            <!--     bg-info   -->
-            <h3>New Arrivals</h3>
-            <div class="row">
+<section class="links">
+    <div class="container ">
+        <h3>Asassms</h3>
+        <div class="row">
 
-                <!--col-xl-3 col-lg-4 col-md-6 col-sm-12-->
-
-                <div class="col-xl col-lg col-md-6">
-                    <div class="service">
-                        <img class="img-fluid" src="images/services.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="price row">
-                            <h5 class="col"> 29.99 </h5>
-                            <a href="#" class="btn btn btn-warning col">Add To Cart</a>
-                        </div>
-                    </div>
+            <!--col-xl-3 col-lg-4 col-md-6 col-sm-12-->
+            <div class="col-xl-3 col-lg col-md-3">
+                <div class="link">
+                    <ul class="">
+                        <li class="item">
+                            <a href="#">Link</a>
+                        </li>
+                        <li class="item">
+                            <a href="#">Link</a>
+                        </li>
+                        <li class="item">
+                            <a href="#">Link</a>
+                        </li>
+                        <li class="item">
+                            <a href="#">Link</a>
+                        </li>
+                        <li class="item">
+                            <a href="#">Link</a>
+                        </li>
+                        <li class="item">
+                            <a href="#">Link</a>
+                        </li>
+                        <li class="item">
+                            <a href="#">Link</a>
+                        </li>
+                        <li class="item">
+                            <a href="#">Link</a>
+                        </li>
+                    </ul>
                 </div>
-
-                <div class="col-xl col-lg col-md-6">
-                    <div class="service">
-                        <img class="img-fluid" src="images/services.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="price row">
-                            <h5 class="col"> 29.99 </h5>
-                            <a href="#" class="btn btn btn-warning col">Add To Cart</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-xl col-lg col-md-6">
-                    <div class="service">
-                        <img class="img-fluid" src="images/services.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="price row">
-                            <h5 class="col"> 29.99 </h5>
-                            <a href="#" class="btn btn btn-warning col">Add To Cart</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-xl col-lg col-md-6">
-                    <div class="service">
-                        <img class="img-fluid" src="images/services.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="price row">
-                            <h5 class="col"> 29.99 </h5>
-                            <a href="#" class="btn btn btn-warning col">Add To Cart</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-xl col-lg col-md-6">
-                    <div class="service">
-                        <img class="img-fluid" src="images/services.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="price row">
-                            <h5 class="col"> 29.99 </h5>
-                            <a href="#" class="btn btn btn-warning col">Add To Cart</a>
-                        </div>
-                    </div>
-                </div>
-
             </div>
-        </div>
-    </section>
 
-    <section class="links">
-        <div class="container ">
-            <h3>Asassms</h3>
-            <div class="row">
-
-                <!--col-xl-3 col-lg-4 col-md-6 col-sm-12-->
-                <div class="col-xl-3 col-lg col-md-3">
-                    <div class="link">
-                        <ul class="">
-                            <li class="item">
-                                <a href="#">Link</a>
-                            </li>
-                            <li class="item">
-                                <a href="#">Link</a>
-                            </li>
-                            <li class="item">
-                                <a href="#">Link</a>
-                            </li>
-                            <li class="item">
-                                <a href="#">Link</a>
-                            </li>
-                            <li class="item">
-                                <a href="#">Link</a>
-                            </li>
-                            <li class="item">
-                                <a href="#">Link</a>
-                            </li>
-                            <li class="item">
-                                <a href="#">Link</a>
-                            </li>
-                            <li class="item">
-                                <a href="#">Link</a>
-                            </li>
-                        </ul>
+            <div class="col-xl col-lg col-md-3">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/bg2.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="">
+                        <h5 class="price"> 29.99 </h5>
+                        <a href="#" class="btn">Add To Cart</a>
                     </div>
                 </div>
+            </div>
 
-                <div class="col-xl col-lg col-md-3">
-                    <div class="service">
-                        <img class="img-fluid" src="images/bg2.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="">
-                            <h5 class="price"> 29.99 </h5>
-                            <a href="#" class="btn">Add To Cart</a>
-                        </div>
+            <div class="col-xl col-lg col-md-3">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/bg2.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="">
+                        <h5 class="price"> 29.99 </h5>
+                        <a href="#" class="btn">Add To Cart</a>
                     </div>
                 </div>
+            </div>
 
-                <div class="col-xl col-lg col-md-3">
-                    <div class="service">
-                        <img class="img-fluid" src="images/bg2.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="">
-                            <h5 class="price"> 29.99 </h5>
-                            <a href="#" class="btn">Add To Cart</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-xl col-lg col-md-6">
-                    <div class="service">
-                        <img class="img-fluid" src="images/bg2.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="">
-                            <h5 class=" price"> 29.99 </h5>
-                            <a href="#" class=" btn">Add To Cart</a>
-                        </div>
+            <div class="col-xl col-lg col-md-6">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/bg2.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="">
+                        <h5 class=" price"> 29.99 </h5>
+                        <a href="#" class=" btn">Add To Cart</a>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="after links ">
-        <div class="container ">
-            <h3>News</h3>
-            <div class="row">
-                <!--col-xl-3 col-lg-4 col-md-6 col-sm-12-->
-                <div class="col-xl col-lg col-md-3">
-                    <div class="service">
-                        <img class="img-fluid" src="images/full-6-600x420.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="">
-                            <h5 class="price"> 29.99 </h5>
-                            <a href="#" class="btn">Add To Cart</a>
-                        </div>
+<section class="after links ">
+    <div class="container ">
+        <h3>News</h3>
+        <div class="row">
+            <!--col-xl-3 col-lg-4 col-md-6 col-sm-12-->
+            <div class="col-xl col-lg col-md-3">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/full-6-600x420.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="">
+                        <h5 class="price"> 29.99 </h5>
+                        <a href="#" class="btn">Add To Cart</a>
                     </div>
                 </div>
+            </div>
 
-                <div class="col-xl col-lg col-md-3 ">
-                    <div class="service">
-                        <img class="img-fluid" src="images/full-6-600x420.jpg" alt="">
-                        <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                        <div class="">
-                            <h5 class="price"> 29.99 </h5>
-                            <a href="#" class="btn">Add To Cart</a>
-                        </div>
+            <div class="col-xl col-lg col-md-3 ">
+                <div class="service">
+                    <img class="img-fluid" src="~/images/full-6-600x420.jpg" alt="">
+                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
+                    <div class="">
+                        <h5 class="price"> 29.99 </h5>
+                        <a href="#" class="btn">Add To Cart</a>
                     </div>
                 </div>
+            </div>
 
-                <div class="col-xl col-lg col-md-3 Bnews ">
-                    <!--
-                                  <div class="container article1">
-                                      <div class="Content">
-                                        <article>
-                                          Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                          Explicabo aperiam repellendus fugit doloribus incidunt obcaecati. Sequi ea consectetur,
-                                           aspernatur reiciendis reprehenderit facilis eos, error rerum temporibus laborum, pariatur iusto voluptatibus.
-                                           Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, cum fuga nulla, dicta fugit illo id ut tempora,
-                                            adipisci eum ipsum libero iste eos repellat nostrum ratione voluptates? Ratione, facere.
-                                            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, ipsa.
-                                            Necessitatibus cupiditate quos minima blanditiis dignissimos at recusandae eum odio,
-                                            laborum, quod temporibus esse illo similique voluptatem earum accusamus sed?
-                                        </article>
-                                          <div class="layout"></div>
-                                      </div>
+            <div class="col-xl col-lg col-md-3 Bnews ">
+                <!--
+                              <div class="container article1">
+                                  <div class="Content">
+                                    <article>
+                                      Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                      Explicabo aperiam repellendus fugit doloribus incidunt obcaecati. Sequi ea consectetur,
+                                       aspernatur reiciendis reprehenderit facilis eos, error rerum temporibus laborum, pariatur iusto voluptatibus.
+                                       Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, cum fuga nulla, dicta fugit illo id ut tempora,
+                                        adipisci eum ipsum libero iste eos repellat nostrum ratione voluptates? Ratione, facere.
+                                        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, ipsa.
+                                        Necessitatibus cupiditate quos minima blanditiis dignissimos at recusandae eum odio,
+                                        laborum, quod temporibus esse illo similique voluptatem earum accusamus sed?
+                                    </article>
+                                      <div class="layout"></div>
                                   </div>
-                    -->
+                              </div>
+                -->
 
 
-                    <div class="item">
-                        <img src="images/three.jpg">
+                <div class="item">
+                    <img src="~/images/three.jpg">
 
-                        <div class="layer">
-                            <h3>News</h3>
-                            <p>
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                Doloribus pariatur officiis laudantium nobis nostrum cumque alias, tempore a nihil fuga,
-                                l neque nesciunt. Earum aut praesentium non harum. Fuga, est voluptas!
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit nisi adipisci facere
-                                voluptatibus dignissimos delectus quisquam optio. Sit saepe ut sequi optio
-                                nesciunt porro enim itaque, fuga deserunt hic dicta.
+                    <div class="layer">
+                        <h3>News</h3>
+                        <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                            Doloribus pariatur officiis laudantium nobis nostrum cumque alias, tempore a nihil fuga,
+                            l neque nesciunt. Earum aut praesentium non harum. Fuga, est voluptas!
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit nisi adipisci facere
+                            voluptatibus dignissimos delectus quisquam optio. Sit saepe ut sequi optio
+                            nesciunt porro enim itaque, fuga deserunt hic dicta.
 
-                            </p>
-                        </div>
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="Advertisements">
-        <div class="container">
-            <h3 class="text-center">Advertisements</h3>
-            <div class="Portfolios container">
+<section class="Advertisements">
+    <div class="container">
+        <h3 class="text-center">Advertisements</h3>
+        <div class="Portfolios container">
 
-                <div class="Our Portfolio col-">
-                    <img src="images/portfolio/1.jpg">
-                    <div class="layout"></div>
-                </div>
-
-                <div class="Our Portfolio col-">
-                    <img src="images/portfolio/4.jpg">
-                </div>
-
-                <div class="Our Portfolio col-">
-                    <img src="images/portfolio/2.jpg">
-                </div>
-
+            <div class="Our Portfolio col-">
+                <img src="~/images/portfolio/1.jpg">
+                <div class="layout"></div>
             </div>
-        </div>
-        </div>
-    </section>
 
-    <div class="clr"></div>
-    <section class="About us  about">
-        <div class="container">
-            <div class="row">
-                <div class=" col-lg-3">
-                    <h3> About us </h3>
-                    <p>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis iure enim minima tempora odio
-                        accusamus ullam inventore,
-                        laudantium dicta eos fugit sint recusandae quo repudiandae! Minus ipsam aut aperiam. Placeat?
-                    </p>
-                </div>
-
-                <div class=" col-lg-3">
-                    <h3> Information </h3>
-
-                    <p>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis iure enim minima tempora odio
-                        accusamus ullam inventore,
-                        laudantium dicta eos fugit sint recusandae quo repudiandae! Minus ipsam aut aperiam. Placeat?
-                    </p>
-
-                </div>
-
-                <div class=" col-lg-3">
-                    <h3> Latest Tweets </h3>
-                    <p>
-                        Loredfswlkssit@mail.com
-                    </p>
-                </div>
-
-                <div class=" col-lg-3">
-                    <h3> OUR CONTACTS </h3>
-                    <p>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis iure enim minima tempora odio
-                        accusamus ullam inventore,
-                        laudantium dicta eos fugit sint recusandae quo repudiandae! Minus ipsam aut aperiam. Placeat?
-                    </p>
-                </div>
-
+            <div class="Our Portfolio col-">
+                <img src="~/images/portfolio/4.jpg">
             </div>
-        </div>
 
-    </section>
-
-    <section class="footer">
-        <div class="container">
-            <div class="row social-media">
-                <div class="col-xl-6 col-lg-6 col-md-6 icons">
-                    <a href="#"> <i class="fab fa-facebook-f"></i> </a>
-                    <a href="#"> <i class="fa-brands fa-square-x-twitter"></i> </a>
-                    <a href="#"> <i class="fa-brands fa-instagram"></i> </a>
-                    <a href="#"> <i class="fa-brands fa-youtube"></i> </a>
-                    <a href="#"> <i class="fa-solid fa-copyright"></i> </a>
-                    <a href="#"> <i class="fa-sharp-duotone fa-light fa-thumbs-up"></i> </a>
-                </div>
-
-                <div class="col-xl-6 col-lg-6 col-md-6 Subscribe">
-                    <div class="row">
-                        <div class="col-xl-3 col-lg-3 col-md-3">
-                            <button class="btn btn-warning-light" type="submit">Newsletter</button>
-                        </div>
-                        <div class="col">
-                            <form class="d-flex ml-auto">
-                                <div class="input-group mb-3">
-                                    <input type="text" class="form-control" placeholder="yourmail@mail.com" aria-label="email">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-warning" type="button">
-                                            Subscribe
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="Our Portfolio col-">
+                <img src="~/images/portfolio/2.jpg">
             </div>
+
         </div>
-    </section>
-
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/jquery-3.4.1.min.js"></script>
-    <script src="js/site.js"></script>
-
-</body>
-
-</html>
+    </div>
+</section>

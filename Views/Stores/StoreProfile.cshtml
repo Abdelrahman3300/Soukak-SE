@@ -1,54 +1,147 @@
 ﻿@model graduation.Models.Stores
 
 @{
-    ViewData["Title"] = "StoreProfile";
+    ViewData["Title"] = "Store Profile";
 }
 
-<h1>StoreProfile</h1>
+<div class="pt-2">
 
-<div>
-    <h4>Stores</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PhoneNumber)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PhoneNumber)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.LinkLocation)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.LinkLocation)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TaxNumber)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TaxNumber)
-        </dd>
-    </dl>
+    <div class="cover">
+        <div class="breadcrumb-main">
+            <div class="container">
+                <div class="breadcrumb-container">
+                    <h1 class="page-title"> Profile </h1>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="javascript:void(0);">
+                                <i class="fa fa-home"></i>
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a asp-action="Index" asp-controller="Home">
+                                Home
+                            </a>
+                        </li>
+                        <li class="#">
+                            <a href="javascript:void(0);">
+                                Profile
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+
+
+<section class="servicess ">
+    <div class="container profile">
+        <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-6  mt-1">
+                <div class="text-left">
+                    <p>
+                        <img src="~/images/default-user.png" class="profile-img">
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-6  mt-1 text-right">
+                <a asp-action="EditStoreProfile" class="btn btn-primary">
+                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                    Edit
+                </a>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                    <label>Full Name:</label>
+                    <span>Store</span>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                    <label>Nick Name:</label>
+                    <span>Store</span>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                    <label>Country:</label>
+                    <span>Egypt</span>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                    <label>Email:</label>
+                    <span> email@example.com </span>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                    <label>Language:</label>
+                    <span> English </span>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                    <label>Mobile:</label>
+                    <span>+1 (123) 8425733</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="container profile-info">
+    <div class="row mt-3">
+        <div class="col-xl-4 col-lg-4 col-md-4  mt-1">
+
+            <div>
+                <button type="button" class="btn btn-warning-light"> View Reviews </button>
+            </div>
+
+            <div>
+                <button type="button" class="btn btn-warning-light"> Availability In Stock </button>
+            </div>
+
+        </div>
+
+        <div class="d-flex col-xl-1 col-lg-1 col-md-2">
+            <div class="vr"></div>
+        </div>
+
+
+        <div class="col-xl-7 col-lg-7 col-md-7  mt-1">
+
+            <div class="form-label-group mt-2">
+                <label>Description Store :</label>
+                <p> asdsad asdsad asdsad asdsad asdsad asdsad asdsadasdsad asdsad asdsad asdsad asdsad asdsad asdsad asdsadasdsad asdsad asdsad asdsad asdsad </span>
+            </div>
+
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group">
+                    <button type="button" class="btn btn-warning-light"> MY Store </button>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group rate">
+                    <i class="fa fa-star" aria-hidden="true"></i>
+                    <i class="fa fa-star" aria-hidden="true"></i>
+                    <i class="fa fa-star" aria-hidden="true"></i>
+                    <i class="fa fa-star" aria-hidden="true"></i>
+                    <i class="fa fa-star" aria-hidden="true"></i>
+                </div>
+            </div>
+
+            <div class="more-info">
+                <div class="form-label-group mt-2">
+                    <label>Tax register </label>
+                    <span style="padding-left: 70px;">  :3213546545 </span>
+                </div>
+
+                <div class="form-label-group mt-2">
+                    <label>commercial register</label>
+                    <span style="padding-left: 10px;"> :1354646513</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

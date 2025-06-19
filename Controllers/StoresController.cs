@@ -152,6 +152,7 @@ namespace graduation.Controllers
         //Get: Stores/Search
         public async Task<IActionResult> Search(string searchString)
         {
+            return View();
             if (string.IsNullOrEmpty(searchString))
             {
                 return View("Index", _context.Stores.ToList());
@@ -208,6 +209,34 @@ namespace graduation.Controllers
             // TODO: Set authentication cookie/session as needed
 
             return RedirectToAction(nameof(Index));
+        }
+
+
+        // GET: Stores/StoreProfile
+        [HttpGet]
+        public IActionResult StoreProfile()
+        {
+            return View();
+        }
+
+        // GET: Stores/EditStoreProfile
+        [HttpGet]
+        public IActionResult EditStoreProfile()
+        {
+            return View();
+        }
+
+
+        // POST: Stores/EditStoreProfile
+        [HttpPost]
+        public IActionResult EditStoreProfile(Stores store)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(store);
+            }
+
+            return RedirectToAction(nameof(StoreProfile));
         }
     }
 }
