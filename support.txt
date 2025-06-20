@@ -1,0 +1,52 @@
+@model graduation.Models.SupportMessage
+
+@{
+    ViewData["Title"] = "Support";
+}
+
+<div class="container my-5">
+    <h2 class="mb-4">Support & Contact Us</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <form asp-action="Contact" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IssueType" class="form-label"></label>
+            <select asp-for="IssueType" class="form-select">
+                <option value="">-- Select an issue type --</option>
+                <option value="technical">Technical Problem</option>
+                <option value="account">Account Issue</option>
+                <option value="feedback">Feedback</option>
+                <option value="other">Other</option>
+            </select>
+            <span asp-validation-for="IssueType" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Message" class="form-label"></label>
+            <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+            <span asp-validation-for="Message" class="text-danger"></span>
+        </div>
+
+       <button type="submit" class="btn btn-warning">Submit</button> 
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
