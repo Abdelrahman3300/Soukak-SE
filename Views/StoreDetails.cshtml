@@ -1,0 +1,23 @@
+﻿@model graduation.Models.Stores
+
+@{
+    ViewData["Title"] = "Store Details";
+}
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-white">
+            <h3 class="mb-0">🏪 @Model.Name</h3>
+        </div>
+        <div class="card-body">
+            <p><strong>Description:</strong> @Model.Description</p>
+            <p><strong>Tax Number:</strong> @Model.TaxNumber</p>
+            <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+            <p><strong>Email:</strong> @Model.Email</p>
+            <p><strong>Location:</strong> @Model.LinkLocation</p>
+        </div>
+        <div class="card-footer text-end">
+            <a asp-action="Index" class="btn btn-outline-secondary">← Back to Store List</a>
+        </div>
+    </div>
+</div>

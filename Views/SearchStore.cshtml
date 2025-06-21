@@ -1,0 +1,112 @@
+﻿@model IEnumerable<graduation.Models.Stores>
+
+@{
+    ViewData["Title"] = "Store Search";
+    var currentPage = ViewBag.CurrentPage ?? 1;
+    var totalPages = ViewBag.TotalPages ?? 1;
+    var hasFilters = !string.IsNullOrEmpty(Context.Request.Query["location"]) ||
+                     !string.IsNullOrEmpty(Context.Request.Query["minRating"]) ||
+                     !string.IsNullOrEmpty(Context.Request.Query["description"]);
+}
+
+<div class="container my-5">
+    <h2 class="mb-4 text-center">🏪 Store Search</h2>
+
+    <!-- 🔍 Toggle Button -->
+    <div class="d-flex justify-content-end mb-3">
+        <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#advancedSearch" aria-expanded="@hasFilters.ToString().ToLower()" aria-controls="advancedSearch">
+            🔍 Advanced Search
+        </button>
+    </div>
+
+    <!-- 🔽 Search Form -->
+    <div class="collapse @(hasFilters ? "show" : "")" id="advancedSearch">
+        <form asp-controller="Stores" asp-action="Index" method="get" class="border rounded p-4 bg-light mb-4">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-control" name="location" value="@Context.Request.Query["location"]" placeholder="e.g. Cairo">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Min Rating</label>
+                    <input type="number" class="form-control" name="minRating" min="1" max="5" value="@Context.Request.Query["minRating"]" placeholder="1–5">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Search Description</label>
+                    <input type="text" class="form-control" name="description" value="@Context.Request.Query["description"]" placeholder="e.g. suits, electronics">
+                </div>
+                <div class="col-md-2 align-self-end">
+                    <button type="submit" class="btn bg-warning w-100">Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- 🏬 Store Cards -->
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12">
+                <div class="alert alert-warning text-center">No stores found matching your filters.</div>
+            </div>
+        }
+        else
+        {
+            @foreach (var store in Model)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@store.Name</h5>
+                            <p class="card-text text-muted">@store.Description</p>
+                            <p><strong>Location:</strong> @store.LinkLocation</p>
+                            <p><strong>Rating:</strong> ⭐⭐⭐⭐☆ <!-- placeholder rating --> </p>
+                        </div>
+                        <div class="card-footer text-center bg-transparent border-0">
+                            <a asp-controller="Stores" asp-action="Details" asp-route-id="@store.Id" class="btn btn-sm btn-outline-warning">
+                                🧐 View Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            }
+        }
+    </div>
+
+    <!-- 📄 Pagination -->
+    @if (totalPages > 1)
+    {
+        <nav>
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(currentPage - 1)"
+                       asp-route-location="@Context.Request.Query["location"]"
+                       asp-route-minRating="@Context.Request.Query["minRating"]"
+                       asp-route-description="@Context.Request.Query["description"]">«</a>
+                </li>
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-location="@Context.Request.Query["location"]"
+                           asp-route-minRating="@Context.Request.Query["minRating"]"
+                           asp-route-description="@Context.Request.Query["description"]">@i</a>
+                    </li>
+                }
+                <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(currentPage + 1)"
+                       asp-route-location="@Context.Request.Query["location"]"
+                       asp-route-minRating="@Context.Request.Query["minRating"]"
+                       asp-route-description="@Context.Request.Query["description"]">»</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>
