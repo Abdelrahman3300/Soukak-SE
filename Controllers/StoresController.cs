@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using graduation.Models;
+using AspNetCoreGeneratedDocument;
 
 namespace graduation.Controllers
 {
@@ -32,14 +33,14 @@ namespace graduation.Controllers
                 return NotFound();
             }
 
-            var stores = await _context.Stores
+            var store = await _context.Stores
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (stores == null)
+            if (store == null)
             {
                 return NotFound();
             }
 
-            return View(stores);
+            return View(store);
         }
 
         // GET: Stores/Signup
@@ -219,6 +220,56 @@ namespace graduation.Controllers
             
             return RedirectToAction("Dashboard", new { storeId = store.Id });
          
+        }
+
+        //Get: Stores/StoreProfile
+        [HttpGet]
+        public IActionResult StoreProfile(int storeId)
+        {
+            var store = _context.Stores.Find(storeId);
+            ViewBag.StoreId = storeId;
+            ViewBag.StoreName = store?.Name;
+            if (store == null)
+            {
+                return NotFound();
+            }
+            return View(store);
+        }
+        // GET: Stores/EditStoreProfile
+        [HttpGet]
+        public IActionResult EditStoreProfile()
+        {
+            return View();
+        }
+
+
+        // POST: Stores/EditStoreProfile
+        [HttpPost]
+        public IActionResult EditStoreProfile(Stores store)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(store);
+            }
+
+            // Save changes to the store profile
+            var existingStore = _context.Stores.Find(store.Id);
+            if (existingStore == null)
+            {
+                return NotFound();
+            }
+
+            existingStore.Name = store.Name;
+            existingStore.PhoneNumber = store.PhoneNumber;
+            existingStore.Email = store.Email;
+            existingStore.LinkLocation = store.LinkLocation;
+            existingStore.Description = store.Description;
+            existingStore.TaxNumber = store.TaxNumber;
+            existingStore.Password = store.Password;
+
+            _context.SaveChanges();
+
+            return RedirectToAction("StoreProfile", new { storeId = store.Id });
         }
 
         // GET: Stores/Logout

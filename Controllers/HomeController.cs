@@ -1,6 +1,7 @@
-using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using graduation.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace graduation.Controllers;
 
@@ -8,18 +9,22 @@ public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
 
-    public HomeController(ILogger<HomeController> logger)
+    private readonly graduationDbContext _context;
+
+    public HomeController(graduationDbContext context, ILogger<HomeController> logger)
     {
+        _context = context;
         _logger = logger;
     }
 
     public IActionResult Index()
     {
-        return RedirectToAction("Login", "Customers");
+        var obj = new HomeViewModel();
+        obj.Products = _context.Products.Take(5).ToList();
+        obj.Categories = _context.Categories.ToList();
+        return View(obj);
     }
 
-    
-  
     public IActionResult Logout()
     {
         return RedirectToAction("Index", "Home");
@@ -40,6 +45,22 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+
+    public IActionResult Login()
+    {
+        return RedirectToAction("Login", "Customers");
+    }
+
+    public IActionResult StoreSign()
+    {
+        return RedirectToAction("Login", "Store");
+    }
+
+    public IActionResult UserSign()
+    {
+        return RedirectToAction("Signup", "Customers");
+    }
+    
 
 
 }
