@@ -56,34 +56,31 @@
 
             <div class="row mt-3">
                 <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
-                    <label>Full Name:</label>
-                    <span>Store</span>
+                    <label>Store Name:</label>
+                    <span>@Model.Name</span>
                 </div>
 
-                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
-                    <label>Nick Name:</label>
-                    <span>Store</span>
-                </div>
 
                 <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
-                    <label>Country:</label>
-                    <span>Egypt</span>
+                    <label>Location:</label>
+                    <span>@Model.Locations</span>
                 </div>
 
                 <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
                     <label>Email:</label>
-                    <span> email@example.com </span>
-                </div>
-
-                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
-                    <label>Language:</label>
-                    <span> English </span>
+                    <span> @Model.Email </span>
                 </div>
 
                 <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
                     <label>Mobile:</label>
-                    <span>+1 (123) 8425733</span>
+                    <span>@Model.PhoneNumber</span>
                 </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
+                    <label>Tax Number:</label>
+                    <span>@Model.TaxNumber</span>
+                </div>
+
             </div>
 
         </div>
@@ -113,7 +110,7 @@
 
             <div class="form-label-group mt-2">
                 <label>Description Store :</label>
-                <p> asdsad asdsad asdsad asdsad asdsad asdsad asdsadasdsad asdsad asdsad asdsad asdsad asdsad asdsad asdsadasdsad asdsad asdsad asdsad asdsad </span>
+                <p> @Model.Description </p>
             </div>
 
             <div class="row">
@@ -128,18 +125,6 @@
                     <i class="fa fa-star" aria-hidden="true"></i>
                     <i class="fa fa-star" aria-hidden="true"></i>
                 </div>
-            </div>
-
-            <div class="more-info">
-                <div class="form-label-group mt-2">
-                    <label>Tax register </label>
-                    <span style="padding-left: 70px;">  :3213546545 </span>
-                </div>
-                <div class="form-label-group mt-2">
-                    <label>Tax Number </label>
-                    <span style="padding-left: 70px;">  :3213546545 </span>
-                </div>
-
             </div>
 
         </div>

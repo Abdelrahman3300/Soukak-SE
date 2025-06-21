@@ -8,14 +8,20 @@ public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
 
-    public HomeController(ILogger<HomeController> logger)
+    private readonly graduationDbContext _context;
+
+    public HomeController(graduationDbContext context, ILogger<HomeController> logger)
     {
+        _context = context;
         _logger = logger;
     }
 
     public IActionResult Index()
     {
-        return View();
+        var obj = new HomeViewModel();
+        obj.Products = _context.Products.Take(5).ToList();
+        obj.Categories = _context.Categories.ToList();
+        return View(obj);
     }
 
     public IActionResult Login()

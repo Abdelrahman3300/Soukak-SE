@@ -1,4 +1,6 @@
-﻿@{
+﻿@model HomeViewModel
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
@@ -116,11 +118,10 @@
 
 </div>
 
-
 <div class="search-form">
-    <form role="search" method="get">
+    <form role="search" asp-action="Search" asp-controller="Products">
         <div class="input-group mb-3">
-            <input type="text" class="form-control" placeholder="search">
+            <input type="text" class="form-control" name="searchString" placeholder="Search By Product Name or Description">
             <div class="input-group-prepend">
                 <button type="submit" class="btn btn-warning rounded-0">
                     <i class="fas fa-search"></i>
@@ -136,137 +137,46 @@
         <!--     bg-info   -->
         <h3>New Arrivals</h3>
         <div class="row">
-
-            <!--col-xl-3 col-lg-4 col-md-6 col-sm-12-->
-
-            <div class="col-xl col-lg col-md-6">
-                <div class="service">
-                    <img class="img-fluid" src="~/images/services.jpg" alt="">
-                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                    <div class="price row">
-                        <h5 class="col"> 29.99 </h5>
-                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
+            @foreach (var item in Model.Products)
+            {
+                <div class="col-xl col-lg col-md-6">
+                    <div class="service">
+                        <img class="img-fluid img-prod" src="@item.ImageUrl" alt="">
+                        <p tret-center> @item.Name </p>
+                        <div class="price row mt-3">
+                            <h5 class="col"> @item.Price $ </h5>
+                            <a asp-action="Details" asp-controller="Products" asp-route-id="@item.Id" class="btn btn btn-warning col"> View</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="col-xl col-lg col-md-6">
-                <div class="service">
-                    <img class="img-fluid" src="~/images/services.jpg" alt="">
-                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                    <div class="price row">
-                        <h5 class="col"> 29.99 </h5>
-                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-xl col-lg col-md-6">
-                <div class="service">
-                    <img class="img-fluid" src="~/images/services.jpg" alt="">
-                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                    <div class="price row">
-                        <h5 class="col"> 29.99 </h5>
-                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-xl col-lg col-md-6">
-                <div class="service">
-                    <img class="img-fluid" src="~/images/services.jpg" alt="">
-                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                    <div class="price row">
-                        <h5 class="col"> 29.99 </h5>
-                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-xl col-lg col-md-6">
-                <div class="service">
-                    <img class="img-fluid" src="~/images/services.jpg" alt="">
-                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                    <div class="price row">
-                        <h5 class="col"> 29.99 </h5>
-                        <a href="#" class="btn btn btn-warning col">Add To Cart</a>
-                    </div>
-                </div>
-            </div>
-
+            }
         </div>
     </div>
 </section>
 
 <section class="links">
     <div class="container ">
-        <h3>Asassms</h3>
+        <h3>Categories</h3>
         <div class="row">
 
             <!--col-xl-3 col-lg-4 col-md-6 col-sm-12-->
             <div class="col-xl-3 col-lg col-md-3">
                 <div class="link">
                     <ul class="">
-                        <li class="item">
-                            <a href="#">Link</a>
-                        </li>
-                        <li class="item">
-                            <a href="#">Link</a>
-                        </li>
-                        <li class="item">
-                            <a href="#">Link</a>
-                        </li>
-                        <li class="item">
-                            <a href="#">Link</a>
-                        </li>
-                        <li class="item">
-                            <a href="#">Link</a>
-                        </li>
-                        <li class="item">
-                            <a href="#">Link</a>
-                        </li>
-                        <li class="item">
-                            <a href="#">Link</a>
-                        </li>
-                        <li class="item">
-                            <a href="#">Link</a>
-                        </li>
+                        @foreach (var item in Model.Categories)
+                        {
+                            <li class="item">
+                                <a asp-action="FilterByCategory" asp-controller="Products" asp-route-id="@item.Id">@item.Name</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
 
-            <div class="col-xl col-lg col-md-3">
-                <div class="service">
-                    <img class="img-fluid" src="~/images/bg2.jpg" alt="">
-                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                    <div class="">
-                        <h5 class="price"> 29.99 </h5>
-                        <a href="#" class="btn">Add To Cart</a>
-                    </div>
-                </div>
+            <div class="col-xl col-lg col-md">
+                <img src="~/images/discount-coupons-02.jpg" class="img-discount" />
             </div>
 
-            <div class="col-xl col-lg col-md-3">
-                <div class="service">
-                    <img class="img-fluid" src="~/images/bg2.jpg" alt="">
-                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                    <div class="">
-                        <h5 class="price"> 29.99 </h5>
-                        <a href="#" class="btn">Add To Cart</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-xl col-lg col-md-6">
-                <div class="service">
-                    <img class="img-fluid" src="~/images/bg2.jpg" alt="">
-                    <p tret-center>Lorem ipsum, dolor consectetur .</p>
-                    <div class="">
-                        <h5 class=" price"> 29.99 </h5>
-                        <a href="#" class=" btn">Add To Cart</a>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </section>

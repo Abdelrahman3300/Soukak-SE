@@ -152,15 +152,14 @@ namespace graduation.Controllers
         //Get: Stores/Search
         public async Task<IActionResult> Search(string searchString)
         {
-            return View();
             if (string.IsNullOrEmpty(searchString))
             {
-                return View("Index", _context.Stores.ToList());
+                return View(_context.Stores.ToList());
             }
             var stores = _context.Stores
                 .Where(s => s.Name.Contains(searchString) || s.Description.Contains(searchString))
                 .ToList();
-            return View("Index", stores);
+            return View(stores);
         }
 
         public async Task<IActionResult> SearchByCategory(int categoryId)
@@ -214,8 +213,11 @@ namespace graduation.Controllers
 
         // GET: Stores/StoreProfile
         [HttpGet]
-        public IActionResult StoreProfile()
+        public async Task<IActionResult> StoreProfile(int? id)
         {
+            if (id.HasValue)
+                return View(await _context.Stores.FirstAsync(p => p.Id == id));
+
             return View();
         }
 
