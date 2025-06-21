@@ -1,0 +1,55 @@
+﻿
+
+@{
+    ViewData["Title"] = "Login";
+    TempData["CustomerId"] = null;
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/Login.css" />
+</head>
+
+<body>
+    <section class="container">
+        <div class="form-wrapper">
+            <div class="form-box">
+                <div class="form-content">
+                    <h1>Login to your customer account</h1>
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <form asp-controller="Customers" asp-action="Login" method="post">
+                        <div class="input-group">
+                            <label for="email">Your email</label>
+                            <input type="email" id="email" name="email" placeholder="name@company.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="forgot-password">
+                            <a href="#">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="submit-btn">Login</button>
+                        <p class="login-link">
+                            Don’t have an account yet? <a asp-controller="Customers" asp-action="Signup">Sign up</a>
+                        </p>
+                        <p class="login-link">
+                            Im a Store Owner? <a asp-controller="Stores" asp-action="Login">Stores</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="~/js/validation.js" asp-append-version="true"></script>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+        <a asp-action="Index">Back to List</a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,168 @@
+﻿
+@model graduation.Models.Customers
+
+@{
+    ViewData["Title"] = "Edit Customer Profile";
+    TempData.Keep("CustomerId");
+}
+
+<style>
+    .profile-header {
+        background: linear-gradient(135deg, #f7b731 0%, #ffd87c 100%);
+        border-radius: 1rem 1rem 0 0;
+        padding: 2rem 1rem 1rem 1rem;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+    .profile-avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: #fffbe6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        box-shadow: 0 2px 8px rgba(247,183,49,0.15);
+    }
+    .profile-card {
+        border-radius: 1rem;
+        overflow: hidden;
+        border: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+        margin-bottom: 2rem;
+    }
+    .profile-details dt {
+        font-weight: 600;
+        color: #b08d57;
+    }
+    .profile-details dd {
+        color: #333;
+    }
+    .profile-btn {
+        min-width: 120px;
+        font-weight: 500;
+        border-radius: 2rem;
+    }
+    .profile-section-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #f7b731;
+        letter-spacing: 0.5px;
+    }
+    .favorite-list {
+        list-style: disc inside;
+        padding-left: 1rem;
+    }
+    .profile-container {
+        background: linear-gradient(135deg, #ffd87c 0%, #fffbe6 100%);
+        min-height: 100vh;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+    .profile-center-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .profile-card,
+    .details-card {
+        width: 100%;
+        max-width: 500px;
+    }
+    /* Center the detail card under the profile card */
+    .profile-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+</style>
+
+<div class="container profile-container">
+    <div class="row justify-content-center">
+        <div class="col-lg-12 d-flex justify-content-center">
+            <div class="profile-stack">
+                <div class="profile-card card shadow border-0">
+                    <div class="profile-header card-body text-center">
+                        <div class="profile-avatar mb-3">
+                            <i class="bi bi-person-circle" style="font-size: 6rem; color: #f7b731;"></i>
+                        </div>
+                        <h3 class="mt-2 fw-bold">@Model?.Name</h3>
+                        <p class="text-muted mb-1">@Model?.Email</p>
+                    </div>
+                </div>
+                <div class="details-card card shadow border-0">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center border-bottom-0">
+                        <h4 class="mb-0 profile-section-title">Edit Customer Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-controller="Customers" asp-action="Edit" method="post">
+                            <input type="hidden" asp-for="Id" />
+                            <dl class="row mb-0 profile-details">
+                                <dt class="col-sm-4 mb-3">Name</dt>
+                                <dd class="col-sm-8 fw-semibold mb-3">
+                                    <input asp-for="Name" class="form-control" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </dd>
+
+                                <dt class="col-sm-4 mb-3">Email</dt>
+                                <dd class="col-sm-8 mb-3">
+                                    <input asp-for="Email" class="form-control" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </dd>
+
+                                <dt class="col-sm-4 mb-3">Phone Number</dt>
+                                <dd class="col-sm-8 mb-3">
+                                    <input asp-for="PhoneNumber" class="form-control" />
+                                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                </dd>
+
+                                <dt class="col-sm-4 mb-3">Password</dt>
+                                <dd class="col-sm-8 mb-3">
+                                    <input asp-for="Password" class="form-control" type="password" autocomplete="new-password" />
+                                    <span asp-validation-for="Password" class="text-danger"></span>
+                                </dd>
+
+                                <dt class="col-sm-4 mb-3">Favorite Products</dt>
+                                <dd class="col-sm-8 mb-3">
+                                    @if (Model?.favourite != null && Model.favourite.Any())
+                                    {
+                                        <ul class="favorite-list mb-0 ps-3">
+                                            @{
+                                                int favIndex = 0;
+                                                foreach (var product in Model.favourite)
+                                                {
+                                            <li class="mb-1 d-flex align-items-center">
+                                                <span>@product.Name</span>
+                                                <button type="submit" name="removeFavourite" value="@favIndex" class="btn btn-link text-danger ms-2 p-0" title="Remove" formaction="@Url.Action("RemoveFavourite", new { id = Model.Id, favIndex = favIndex })">
+                                                    <i class="bi bi-x-circle"></i>
+                                                </button>
+                                            </li>
+                                                favIndex++;
+                                                }
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No favorite products.</span>
+                                    }
+                                </dd>
+                            </dl>
+                            <div class="mt-4 text-end">
+                                <button type="submit" class="btn btn-warning px-4 profile-btn">Save Changes</button>
+                                <a asp-action="Index" class="btn btn-secondary px-4 ms-2 profile-btn">Back to List</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">

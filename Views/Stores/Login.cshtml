@@ -1,4 +1,4 @@
-﻿@model graduation.Models.User
+@model graduation.Models.User
 
 @{
     ViewData["Title"] = "Login";
@@ -6,18 +6,21 @@
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="utf-8" />
     <title>@ViewData["Title"]</title>
     <link rel="stylesheet" href="~/css/Login.css" />
 </head>
+
 <body>
     <section class="container">
         <div class="form-wrapper">
             <div class="form-box">
                 <div class="form-content">
-                    <h1>Login to your account</h1>
-                    <form asp-controller="customer" asp-action="login" method="post">
+                    <h1>Login to your store account</h1>
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <form asp-controller="Stores" asp-action="Login" method="post">
                         <div class="input-group">
                             <label for="email">Your email</label>
                             <input type="email" id="email" name="email" placeholder="name@company.com" required>
@@ -31,7 +34,10 @@
                         </div>
                         <button type="submit" class="submit-btn">Login</button>
                         <p class="login-link">
-                            Don’t have an account yet? <a href="sign-up-user.html">Sign up</a>
+                            Don’t have an account yet? <a asp-controller="Stores" asp-action="Signup">Sign up</a>
+                        </p>
+                        <p class="login-link">
+                            Im a Customer <a asp-controller="Customers" asp-action="Login">Customer</a>
                         </p>
                     </form>
                 </div>
@@ -44,4 +50,5 @@
         <a asp-action="Index">Back to List</a>
     </div>
 </body>
+
 </html>

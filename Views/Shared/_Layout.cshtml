@@ -1,4 +1,23 @@
-﻿<!DOCTYPE html>
+﻿@{
+    // Determine controller and user/store info
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLower();
+    string displayName = null;
+    string displayImage = null;
+
+    if (controller == "home" || controller == "customers")
+    {
+        // Example: get customer info from ViewBag or ViewData
+        displayName = ViewBag.CustomerName as string ?? "Customer Name";
+        displayImage = ViewBag.CustomerImage as string ?? Url.Content("~/images/customer-default.png");
+    }
+    else if (controller == "stores")
+    {
+        // Example: get store info from ViewBag or ViewData
+        displayName = ViewBag.StoreName as string ?? "Store Name";
+        displayImage = ViewBag.StoreImage as string ?? Url.Content("~/images/store-logo.png");
+    }
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -8,6 +27,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/graduation.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     <header>
@@ -33,18 +53,40 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Customers"
+                               asp-action="Login">Customer Login</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Login">Login</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Customers"
+                               asp-action="Signup">Customer Signup</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="StoreSign">Store Sign-up</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Stores" asp-action="Login">
+                                Store
+                                Login
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="UserSign">Customer Sign-up</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Stores"
+                               asp-action="Signup">Customer Signup</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="stores" asp-action="Dashboard">Dashboard </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Customers" asp-action="View">Profile </a>
                         </li>
                     </ul>
+                    <div class="d-flex align-items-center ms-auto">
+                        @if (!string.IsNullOrEmpty(displayName) && !string.IsNullOrEmpty(displayImage))
+                        {
+                            <img src="@displayImage" alt="User Icon" style="width:40px; height:40px; object-fit:cover; border-radius:50%; margin-right:10px;">
+                            <span class="fw-bold text-dark">@displayName</span>
+                        }
+                        <form asp-area="" asp-controller="Home" asp-action="Logout" method="post" class="ms-3 mb-0">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -57,7 +99,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2025 - graduation - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2025 - graduation - <a asp-area="" asp-controller="Home" asp-action="about">about</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

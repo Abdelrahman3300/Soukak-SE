@@ -1,5 +1,5 @@
 ﻿@{
-    ViewData["Title"] = "StoreSign";
+  ViewData["Title"] = "StoreSign";
 }
 <link rel="stylesheet" href="~/css/Login.css" />
 
@@ -8,8 +8,9 @@
     <div class="form-wrapper">
       <div class="form-box">
         <div class="form-content">
-          <h1 style="display: block; width: 100%; text-align: center;">Create an account</h1>
-          <form asp-controller="store" asp-action="signup">
+          <h1 style="display: block; width: 100%; text-align: center;">Create a store account</h1>
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+          <form asp-controller="Stores" asp-action="Signup">
             <div class="input-group">
               <label for="email">Your email</label>
               <input type="email" id="email" name="email" placeholder="name@company.com" required>
@@ -36,12 +37,15 @@
             </div>
             <button type="submit" class="submit-btn">Create an account</button>
             <p class="login-link">
-              Already have an account? <a href="login.html">Login here</a>
+              Already have an account? <a asp-controller="Stores" asp-action="Login">Login here</a>
             </p>
+            <p class="login-link">
+                 Im a Customer? <a asp-controller="Customers" asp-action="Login">Customer</a>
+               </p>
           </form>
         </div>
       </div>
     </div>
   </section>
-  <script src="validation.js"></script>
+  <script src="~/js/validation.js" asp-append-version="true"></script>
 </body>

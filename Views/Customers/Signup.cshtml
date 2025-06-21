@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "UserSign";
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="~/css/Login.css" />
+</head>
+
+<body>
+    <section class="container">
+        <div class="form-wrapper">
+            <div class="form-box">
+                <div class="form-content">
+                    <h1>Create a customer account</h1>
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <form asp-controller="Customers" asp-action="Signup">
+                        <div class="input-group">
+                            <label for="email">Your email</label>
+                            <input type="email" id="email" name="email" placeholder="name@company.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="confirm-password">Confirm password</label>
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder="••••••••" required>
+                            <span id="password-match-message" class="text-danger" style="display:none;">Passwords do not match.</span>
+                        </div>
+                        <script>
+                            const password = document.getElementById('password');
+                            const confirmPassword = document.getElementById('confirm-password');
+                            const message = document.getElementById('password-match-message');
+                            const form = confirmPassword.closest('form');
+
+                            function checkPasswordMatch() {
+                                if (password.value && confirmPassword.value && password.value !== confirmPassword.value) {
+                                    message.style.display = 'block';
+                                    confirmPassword.setCustomValidity('Passwords do not match');
+                                } else {
+                                    message.style.display = 'none';
+                                    confirmPassword.setCustomValidity('');
+                                }
+                            }
+
+                            password.addEventListener('input', checkPasswordMatch);
+                            confirmPassword.addEventListener('input', checkPasswordMatch);
+                        </script>
+                        <div class="terms">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I accept the <a href="#">Terms and Conditions</a></label>
+                        </div>
+                        <button type="submit" class="submit-btn">Create an account</button>
+                        <p class="login-link">
+                            Already have an account? <a asp-controller="Customers" asp-action="Login">Login here</a>
+                        </p>
+                        <p class="login-link">
+                            I'm Store Owner' <a asp-controller="Stores" asp-action="Login">Sign up</a>
+                        </p>
+                       
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="~/js/validation.js" asp-append-version="true"></script>
+</body>
+
+</html>

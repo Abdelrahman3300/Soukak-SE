@@ -19,9 +19,9 @@ namespace graduation.Controllers
         }
 
         // GET: Customers
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            return View(await _context.Customers.ToListAsync());
+            return RedirectToAction("Index", "Products");
         }
 
         // GET: Customers/Details/5
@@ -42,37 +42,59 @@ namespace graduation.Controllers
             return View(customers);
         }
 
-        // GET: Customers/Create
+        // GET: Customers/signup
         public IActionResult Signup()
         {
             return View();
         }
 
-        // POST: Customers/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: Customers/signup
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Signup([Bind("Id,Name,Email,PhoneNumber,CreatedAt,UpdatedAt,User")] Customers customers)
+        public async Task<IActionResult> Signup(string email, string password)
         {
-            if (ModelState.IsValid)
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
             {
-                _context.Add(customers);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                ModelState.AddModelError(string.Empty, "Email and password are required.");
+                return View();
             }
-            return View(customers);
+
+            // Check if email already exists
+            if (_context.Customers.Any(c => c.Email == email))
+            {
+                ModelState.AddModelError(string.Empty, "Email is already registered.");
+                return View();
+            }
+
+            var customer = new Customers
+            {
+                Email = email,
+                Password = password,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            _context.Customers.Add(customer);
+            await _context.SaveChangesAsync();
+
+            TempData["CustomerId"] = customer.Id;
+            TempData["CustomerEmail"] = customer.Email;
+
+            return RedirectToAction("Index", "Products");
         }
 
-        // GET: Customers/Edit/5
+        // GET: Customers/Edit
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
             {
-                return NotFound();
+                return View();
             }
 
-            var customers = await _context.Customers.FindAsync(id);
+            // With this line to include the favorite list:
+            var customers = await _context.Customers
+                .Include(c => c.favourite)
+                .FirstOrDefaultAsync(c => c.Id == id);
             if (customers == null)
             {
                 return NotFound();
@@ -80,12 +102,10 @@ namespace graduation.Controllers
             return View(customers);
         }
 
-        // POST: Customers/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: Customers/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Email,PhoneNumber,CreatedAt,UpdatedAt,User")] Customers customers)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Email,PhoneNumber,CreatedAt,UpdatedAt,Password")] Customers customers)
         {
             if (id != customers.Id)
             {
@@ -170,7 +190,7 @@ namespace graduation.Controllers
                 return View();
             }
 
-            var user = await _context.Users
+            var user = await _context.Customers
                 .FirstOrDefaultAsync(u => u.Email == email && u.Password == password);
 
             if (user == null)
@@ -179,18 +199,45 @@ namespace graduation.Controllers
                 return View();
             }
 
-            // Set authentication cookie or session here as needed for your app
-            // Example: HttpContext.Session.SetString("UserId", user.Id.ToString());
 
+            TempData["CustomerId"] = user.Id;
+            TempData["CustomerEmail"] = user.Email;
             return RedirectToAction("Index", "Customers");
         }
 
-        // GET: Customers/Register
-        public IActionResult Register()
+
+        // Returns the Details view with a single Customer's data
+        public async Task<IActionResult> View(int? id)
         {
-            return View();
+            int customerId = Convert.ToInt32(TempData["CustomerId"]);
+
+            if (customerId == null)
+            {
+                ModelState.AddModelError(string.Empty, "ID not found.");
+                return View();
+            }
+
+            var customer = await _context.Customers
+                .Include(c => c.favourite)
+                .Include(c => c.Reviews)
+                .FirstOrDefaultAsync(c => c.Id == customerId);
+
+            if (customer == null)
+            {
+                ModelState.AddModelError(string.Empty, "Object emty.");
+                return View();
+            }
+
+            return View("View", customer);
         }
 
+        // GET: Customers/Logout
+        public IActionResult Logout()
+        {
+            TempData["CustomerId"] = null;
+            TempData["CustomerEmail"] = null;
+            return RedirectToAction("Index", "Customers");
 
+        }
     }
 }

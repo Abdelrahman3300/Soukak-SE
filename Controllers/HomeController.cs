@@ -15,22 +15,24 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
+        return RedirectToAction("Login", "Customers");
+    }
+
+    
+  
+    public IActionResult Logout()
+    {
+        return RedirectToAction("Index", "Home");
+    }
+
+    public IActionResult About()
+    {
         return View();
     }
 
-    public IActionResult Login()
+    public IActionResult FeedBack()
     {
-        return View("~/Views/Login/Login.cshtml");
-    }
-
-    public IActionResult StoreSign()
-    {
-        return View("~/Views/Login/StoreSign.cshtml");
-    }
-
-    public IActionResult UserSign()
-    {
-        return View("~/Views/Login/UserSign.cshtml");
+        return View();
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
@@ -38,4 +40,6 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+
+
 }

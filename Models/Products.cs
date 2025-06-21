@@ -8,6 +8,8 @@
         public decimal Price { get; set; }
         public string? ImageUrl { get; set; }
 
+        public int IdStore { get; set; }
+
         // Navigation properties
         public ICollection<Stores>? Store { get; set; }
         public ICollection<Categories>? Category { get; set; }

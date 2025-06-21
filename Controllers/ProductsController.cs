@@ -22,12 +22,27 @@ namespace graduation.Controllers
         // GET: Products
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Products.ToListAsync());
+            var productsWithReviews = await _context.Products
+                .Include(p => p.Reviews)
+                .ToListAsync();
+            return View(productsWithReviews);
         }
 
         // GET: Products/Details/5
         public async Task<IActionResult> Details(int? id)
         {
+            if (id == null)
+                return NotFound();
+
+            var product = await _context.Products
+                .Include(p => p.Reviews)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (product == null)
+            {
+                return NotFound();
+            }
+
             if (id == null)
             {
                 return NotFound();
@@ -60,7 +75,7 @@ namespace graduation.Controllers
             {
                 _context.Add(products);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Dashboard", "Stores");
             }
             return View(products);
         }
@@ -201,7 +216,54 @@ namespace graduation.Controllers
 
             return View("Index", products);
         }
-        //Get by Rate
-       
+        // POST: Products/RemoveFavourite/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RemoveFavourite(int id, int favIndex)
+        {
+        
+            var customer = await _context.Customers
+                .Include(c => c.favourite)
+                .FirstOrDefaultAsync(); // Replace with actual user identification
+
+            if (customer == null)
+            {
+                return NotFound();
+            }
+
+            var productToRemove = customer.favourite?.FirstOrDefault(p => p.Id == id);
+            if (productToRemove != null)
+            {
+                customer.favourite.Remove(productToRemove);
+                await _context.SaveChangesAsync();
+            }
+
+            // Optionally, you can use favIndex for UI purposes or redirect accordingly
+            return RedirectToAction("Edit", "Customers"); // Adjust as needed
+        }
+
+        // POST: Products/AddFavourite/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddFavourite(int id)
+        {
+            var customer = await _context.Customers
+                .Include(c => c.favourite)
+                .FirstOrDefaultAsync(); // Replace with actual user identification
+            if (customer == null)
+            {
+                return NotFound();
+            }
+            var productToAdd = await _context.Products.FindAsync(id);
+            if (productToAdd != null && customer.favourite != null && !customer.favourite.Contains(productToAdd))
+            {
+                customer.favourite.Add(productToAdd);
+                await _context.SaveChangesAsync();
+            }
+            return RedirectToAction("Edit", "Customers"); // Adjust as needed
+        }
+
+
+
     }
 }

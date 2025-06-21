@@ -1,0 +1,153 @@
+﻿@model graduation.Models.Customers
+
+@{
+    ViewData["Title"] = "Customer Profile";
+    TempData.Keep("CustomerId");
+}
+
+<style>
+    .profile-header {
+        background: linear-gradient(135deg, #f7b731 0%, #ffd87c 100%);
+        border-radius: 1rem 1rem 0 0;
+        padding: 2rem 1rem 1rem 1rem;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+    .profile-avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: #fffbe6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        box-shadow: 0 2px 8px rgba(247,183,49,0.15);
+    }
+    .profile-card {
+        border-radius: 1rem;
+        overflow: hidden;
+        border: none;
+    }
+    .profile-details dt {
+        font-weight: 600;
+        color: #b08d57;
+    }
+    .profile-details dd {
+        color: #333;
+    }
+    .profile-btn {
+        min-width: 120px;
+        font-weight: 500;
+        border-radius: 2rem;
+    }
+    .profile-section-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #f7b731;
+        letter-spacing: 0.5px;
+    }
+    .favorite-list {
+        list-style: disc inside;
+        padding-left: 1rem;
+    }
+    .profile-container {
+        background: linear-gradient(135deg, #fffbe6 0%, #fff 100%);
+        min-height: 100vh;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+    .profile-center-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .profile-card,
+    .details-card {
+        width: 100%;
+        max-width: 500px;
+    }
+</style>
+
+<div class="container profile-container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 profile-center-col">
+            <div class="card profile-card shadow mb-4">
+                <div class="profile-header text-center">
+                    <div class="profile-avatar mb-3">
+                        <i class="bi bi-person-circle" style="font-size: 5rem; color: #f7b731;"></i>
+                    </div>
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="mb-2">
+                        @if (TempData["CustomerId"] != null)
+                        {
+                            <span class="badge bg-white text-warning fs-6 shadow-sm px-3 py-2">ID: @TempData["CustomerId"]</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary fs-6 shadow-sm px-3 py-2">ID: not found</span>
+                        }
+                    </div>
+                    <h3 class="fw-bold mb-1">@Model?.Name</h3>
+                    <p class="text-muted mb-2">@Model?.Email</p>
+                    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning profile-btn shadow-sm mt-2">Edit Profile</a>
+                </div>
+            </div>
+            <div class="card profile-card details-card shadow">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center border-bottom-0">
+                    <span class="profile-section-title">Customer Details</span>
+                    <a asp-controller="Customers" asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-outline-warning btn-sm profile-btn">Edit</a>
+                </div>
+                <div class="card-body">
+                    <dl class="row profile-details mb-0">
+                        <dt class="col-sm-4 mb-3">Name</dt>
+                        <dd class="col-sm-8 fw-semibold mb-3">@Model?.Name</dd>
+
+                        <dt class="col-sm-4 mb-3">Email</dt>
+                        <dd class="col-sm-8 mb-3">@Model?.Email</dd>
+
+                        <dt class="col-sm-4 mb-3">Phone Number</dt>
+                        <dd class="col-sm-8 mb-3">@Model?.PhoneNumber</dd>
+
+                        <dt class="col-sm-4 mb-3">Password</dt>
+                        <dd class="col-sm-8 mb-3">
+                            @if (Model?.User is int userStr && userStr < 0)
+                            {
+                                @Html.Raw(new string('*', userStr))
+                            }
+                            else if (Model?.User is int userInt && userInt > 0)
+                            {
+                                @Html.Raw(new string('*', userInt))
+                            }
+                            else
+                            {
+                                <span class="text-muted">N/A</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4 mb-3">Favorite Products</dt>
+                        <dd class="col-sm-8 mb-3">
+                            @if (Model?.favourite != null && Model.favourite.Any())
+                            {
+                                <ul class="favorite-list mb-0">
+                                    @foreach (var product in Model.favourite)
+                                    {
+                                        <li class="mb-1">@product</li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No favorite products.</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="mt-4 text-end" style="width:100%;max-width:500px;">
+                <a asp-action="Index" class="btn btn-secondary profile-btn">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">

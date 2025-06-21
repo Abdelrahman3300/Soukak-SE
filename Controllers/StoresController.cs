@@ -51,13 +51,22 @@ namespace graduation.Controllers
         // POST: Stores/Signup
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,PhoneNumber,Email,LinkLocation,Description,TaxNumber,Password")] Stores stores)
+        public async Task<IActionResult> Signup([Bind("Name,Email,Phone,TaxNumber,Password")] Stores stores)
         {
+            // Auto-generate a unique Id for the new store
+            int newId = 1;
+            if (_context.Stores.Any())
+            {
+                newId = _context.Stores.Max(s => s.Id) + 1;
+            }
+            stores.Id = newId;
+
+            // Only reserve Name, Email, TaxNumber, and Password
             if (ModelState.IsValid)
             {
                 _context.Add(stores);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Dashboard), new { IdStore = stores.Id });
             }
             return View(stores);
         }
@@ -149,32 +158,33 @@ namespace graduation.Controllers
             return _context.Stores.Any(e => e.Id == id);
         }
 
-        //Get: Stores/Search
+        // GET: Stores/Search
         public async Task<IActionResult> Search(string searchString)
         {
             if (string.IsNullOrEmpty(searchString))
             {
-                return View("Index", _context.Stores.ToList());
+                var allStores = await _context.Stores.ToListAsync();
+                return View("Index", allStores);
             }
-            var stores = _context.Stores
-                .Where(s => s.Name.Contains(searchString) || s.Description.Contains(searchString))
-                .ToList();
+            var stores = await _context.Stores
+                .Where(s => (s.Name ?? string.Empty).Contains(searchString) || (s.Description ?? string.Empty).Contains(searchString))
+                .ToListAsync();
             return View("Index", stores);
         }
 
         public async Task<IActionResult> SearchByCategory(int categoryId)
         {
-            var stores = _context.Stores
-                .Where(s => s.Category.Any(c => c.Id == categoryId))
-                .ToList();
+            var stores = await _context.Stores
+                .Where(s => s.Category != null && s.Category.Any(c => c.Id == categoryId))
+                .ToListAsync();
             return View("Index", stores);
         }
 
         public async Task<IActionResult> SearchByLocation(int locationId)
         {
-            var stores = _context.Stores
-                .Where(s => s.Locations.Any(l => l.Id == locationId))
-                .ToList();
+            var stores = await _context.Stores
+                .Where(s => s.Locations != null && s.Locations.Any(l => l.Id == locationId))
+                .ToListAsync();
             return View("Index", stores);
         }
 
@@ -205,9 +215,29 @@ namespace graduation.Controllers
                 return View();
             }
 
-            // TODO: Set authentication cookie/session as needed
 
-            return RedirectToAction(nameof(Index));
+            
+            return RedirectToAction("Dashboard", new { storeId = store.Id });
+         
         }
+
+        // GET: Stores/Logout
+        [HttpGet]
+        public IActionResult Logout()
+        {
+            return RedirectToAction(nameof(Login));
+        }
+
+
+        public IActionResult Dashboard(int storeId)
+        {
+            var products = _context.Products
+                .Where(p => p.IdStore == storeId)
+                .ToList();
+            ViewBag.StoreName = _context.Stores.Find(storeId)?.Name;
+            ViewBag.StoreId = storeId;
+            return View(products);
+        }
+
     }
 }

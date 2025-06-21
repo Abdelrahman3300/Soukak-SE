@@ -11,6 +11,14 @@ builder.Services.AddDbContext<graduationDbContext>(options =>
 
 var app = builder.Build();
 
+// Initialize the database.
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<graduationDbContext>();
+    DbInitializer.Initialize(context);
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

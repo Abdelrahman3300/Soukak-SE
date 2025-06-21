@@ -9,7 +9,7 @@ body {
     font-family: Arial, sans-serif;
     background-color: #FFFFE3;
     min-height: 100vh;
-    display: flex;
+    
     align-items: center;
     justify-content: center;
 }
@@ -43,32 +43,32 @@ body {
     padding: 30px;
 }
 
-    .form-content h1 {
-        font-size: 24px;
-        color: #111827;
-        margin-bottom: 20px;
-    }
+.form-content h1 {
+    font-size: 24px;
+    color: #111827;
+    margin-bottom: 20px;
+}
 
 /* Input Groups */
 .input-group {
     margin-bottom: 15px;
 }
 
-    .input-group label {
-        display: block;
-        margin-bottom: 6px;
-        font-size: 14px;
-        color: #374151;
-    }
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #374151;
+}
 
-    .input-group input {
-        width: 100%;
-        padding: 10px;
-        border: 1px solid #d1d5db;
-        background-color: #FFFFE3;
-        border-radius: 6px;
-        font-size: 14px;
-    }
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    background-color: #FFFFE3;
+    border-radius: 6px;
+    font-size: 14px;
+}
 
 /* Terms */
 .terms {
@@ -79,14 +79,14 @@ body {
     color: #6b7280;
 }
 
-    .terms input {
-        margin-right: 8px;
-    }
+.terms input {
+    margin-right: 8px;
+}
 
-    .terms a {
-        color: #2563eb;
-        text-decoration: none;
-    }
+.terms a {
+    color: #2563eb;
+    text-decoration: none;
+}
 
 /* Submit Button */
 .submit-btn {
@@ -101,9 +101,9 @@ body {
     margin-bottom: 10px;
 }
 
-    .submit-btn:hover {
-        background-color: #ffcf77;
-    }
+.submit-btn:hover {
+    background-color: #ffcf77;
+}
 
 /* Login Link */
 .login-link {
@@ -112,14 +112,14 @@ body {
     color: #6b7280;
 }
 
-    .login-link a {
-        color: #2563eb;
-        text-decoration: none;
-    }
+.login-link a {
+    color: #2563eb;
+    text-decoration: none;
+}
 
-        .login-link a:hover {
-            text-decoration: underline;
-        }
+.login-link a:hover {
+    text-decoration: underline;
+}
 
 /* Forgot Password Link */
 .forgot-password {
@@ -127,12 +127,12 @@ body {
     margin: 10px 0;
 }
 
-    .forgot-password a {
-        font-size: 14px;
-        color: #2563eb;
-        text-decoration: none;
-    }
+.forgot-password a {
+    font-size: 14px;
+    color: #2563eb;
+    text-decoration: none;
+}
 
-        .forgot-password a:hover {
-            text-decoration: underline;
-        }
+.forgot-password a:hover {
+    text-decoration: underline;
+}
