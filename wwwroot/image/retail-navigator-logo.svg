@@ -1,0 +1,6 @@
+﻿<svg width="320" height="90" viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+  <!-- Compass Icon -->
+  <circle cx="45" cy="45" r="30" fill="#374151"/>
+  <circle cx="45" cy="45" r="22" fill="#FFFFFF"/>
+  <polygon points="45,25 50,45 45,65 40,45" fill="#B2D8FF"/>
+</svg>

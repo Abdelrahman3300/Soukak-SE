@@ -5,96 +5,72 @@
 }
 
 
-<div class="pt-2">
-    <div class="cover">
-        <div class="breadcrumb-main">
-            <div class="container">
-                <div class="breadcrumb-container">
-                    <h1 class="page-title"> Search </h1>
-                    <ul class="breadcrumb">
-                        <li class="breadcrumb-item">
-                            <a href="javascript:void(0);">
-                                <i class="fa fa-home"></i>
-                            </a>
-                        </li>
-                        <li class="breadcrumb-item">
-                            <a asp-action="Index" asp-controller="Home">
-                                Home
-                            </a>
-                        </li>
-                        <li class="#">
-                            <a href="javascript:void(0);">
-                                Search
-                            </a>
-                        </li>
-                    </ul>
-                    <h4 class="forstores">Search For Stores</h4>
+<section class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form asp-action="Search" asp-controller="Stores" method="get" class="row g-2 align-items-center" id="searchForm">
+                <div class="col-md-6">
+                    <input type="text" name="query" class="form-control" placeholder="Search..." />
                 </div>
-            </div>
+                <div class="col-md-4">
+                    <select name="searchType" class="form-select" id="searchTypeSelect">
+                        <option value="Name">Name</option>
+                        <option value="Location">Location</option>
+                        <option value="Category">Category</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-warning w-100">Search</button>
+                </div>
+            </form>
         </div>
     </div>
-</div>
+</section>
 
+@section Scripts {
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function (e) {
+            var searchType = document.getElementById('searchTypeSelect').value;
+            if (searchType === 'Name') {
+                this.setAttribute('action', '@Url.Action("Search", "Stores")');
+            }
+            if (searchType === 'Location') {
+                this.setAttribute('action', '@Url.Action("SearchByLocation", "Stores")');
+            }
+            if (searchType === 'Category') {
+                this.setAttribute('action', '@Url.Action("SearchByCategory", "Stores")');
+            }
+        });
+    </script>
+}
 
-
-        <section class="container search-filter">
-            <div class="col pt-2">
-                <form asp-action="Search" asp-controller="Stores" method="get" class="form-inline" id="searchForm">
-                    <div class="input-group mb-2 mr-sm-2">
-                        <input type="text" name="query" class="form-control" placeholder="Search..." />
-                    </div>
-                    <div class="input-group mb-2 mr-sm-2">
-                        <select name="searchType" class="form-control" id="searchTypeSelect">
-                            <option value="Name">Name</option>
-                            <option value="Location">Location</option>
-                            <option value="Category">Category</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-warning rounded-0 mb-2">Search</button>
-                </form>
-
-                @section Scripts {
-                    <script>
-                        document.getElementById('searchForm').addEventListener('submit', function (e) {
-                            var searchType = document.getElementById('searchTypeSelect').value;
-                            if (searchType === 'Name') {
-                                this.setAttribute('action', '@Url.Action("Search", "Stores")');
-                            }
-                            if (searchType === 'Location') {
-                            this.setAttribute('action', '@Url.Action("SearchByLocation", "Stores")');
-                            }
-                            if (searchType === 'Category') {
-                                this.setAttribute('action', '@Url.Action("SearchByCategory", "Stores")');
-                            }
- 
-                        });
-                    </script>
-                }
-            </div>
-        </section>
-
-
-
-<section class="servicess ">
-    <!--text-center bg-warning -->
-    <div class="container ">
-        <!--     bg-info   -->
-        <h3> Search Result </h3>
-        <div class="row">
-
+<section class="container my-5">
+    <h3 class="mb-4 text-center">Search Results</h3>
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
             @foreach (var item in Model)
             {
-                <div class="col-xl-3 col-lg-3 col-md-4">
-                    <div class="service">
-                        <img class="img-fluid" src="~/images/services.jpg" alt="">
-                        <p tret-center> @item.Name </p>
-                        <div class="price row">
-                            <a asp-action="StoreProfile" asp-route-id="@item.Id" class="btn btn btn-warning col">View</a>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img class="card-img-top" src="@item.LogoUrl" alt="Store Image">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-center">@item.Name</h5>
+                            <div class="mt-auto">
+                                <a asp-action="StoreProfile" asp-route-id="@item.Id" class="btn btn-warning w-100">View</a>
+                            </div>
                         </div>
                     </div>
                 </div>
             }
-
-        </div>
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    No stores found matching your search.
+                </div>
+            </div>
+        }
     </div>
 </section>

@@ -5,25 +5,26 @@
     string? displayName = null;
     string? displayImage = null;
 
-    if (controller == "home" || controller == "customers")
+    if (controller == "home" || controller == "customers" || ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "Search")
     {
         // Example: get customer info from ViewBag or ViewData
         displayName = ViewBag.CustomerName as string ?? "Customer Name";
         displayImage = ViewBag.CustomerImage as string ?? Url.Content("~/images/customer-default.png");
     }
-    else if (controller == "stores")
+    else if (controller == "stores" && ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() != "Search")
     {
-        // Example: get store info from ViewBag or ViewData
+        // Example: get store info for Search action
         displayName = ViewBag.StoreName as string ?? "Store Name";
         displayImage = ViewBag.StoreImage as string ?? Url.Content("~/images/store-logo.png");
     }
+    
 }
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - graduation</title>
+    <title>@ViewData["Title"] - Retail Navigator</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -97,8 +98,8 @@
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-custom border-bottom mb-3">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <img src="~/images/graduation-cap.svg" alt="Logo" style="height:32px; margin-right:8px; vertical-align:middle;" />
-                    graduation
+                    <img src="~/images/retail-navigator-logo.svg" alt="Logo" style="height:32px; margin-right:8px; vertical-align:middle;" />
+                    Retail Navigator
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
@@ -152,7 +153,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2025 - graduation - <a asp-area="" asp-controller="Home" asp-action="about">about</a>
+            &copy; 2025 - Retail - <a asp-area="" asp-controller="Home" asp-action="about">about</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

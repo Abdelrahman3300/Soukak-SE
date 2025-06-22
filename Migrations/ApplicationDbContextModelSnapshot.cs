@@ -209,6 +209,9 @@ namespace graduation.Migrations
                     b.Property<string>("LinkLocation")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("LogoUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
