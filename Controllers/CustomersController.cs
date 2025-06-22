@@ -209,13 +209,13 @@ namespace graduation.Controllers
         // Returns the Details view with a single Customer's data
         public async Task<IActionResult> View(int? id)
         {
-            int customerId = Convert.ToInt32(TempData["CustomerId"]);
-
-            if (customerId == null)
+            if (!TempData.ContainsKey("CustomerId") || TempData["CustomerId"] == null)
             {
                 ModelState.AddModelError(string.Empty, "ID not found.");
                 return View();
             }
+
+            int customerId = Convert.ToInt32(TempData["CustomerId"]);
 
             var customer = await _context.Customers
                 .Include(c => c.favourite)

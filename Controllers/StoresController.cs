@@ -20,9 +20,9 @@ namespace graduation.Controllers
         }
 
         // GET: Stores
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            return View(await _context.Stores.ToListAsync());
+            return RedirectToAction(nameof(Search));
         }
 
         // GET: Stores/Details/5
@@ -165,7 +165,7 @@ namespace graduation.Controllers
             if (string.IsNullOrEmpty(searchString))
             {
                 var allStores = await _context.Stores.ToListAsync();
-                return View("Index", allStores);
+                return View("Search", allStores);
             }
             var stores = await _context.Stores
                 .Where(s => (s.Name ?? string.Empty).Contains(searchString) || (s.Description ?? string.Empty).Contains(searchString))

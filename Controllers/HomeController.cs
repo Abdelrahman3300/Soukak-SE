@@ -20,7 +20,7 @@ public class HomeController : Controller
     public IActionResult Index()
     {
         var obj = new HomeViewModel();
-        obj.Products = _context.Products.Take(5).ToList();
+        obj.Products = _context.Products.Take(12).ToList();
         obj.Categories = _context.Categories.ToList();
         return View(obj);
     }

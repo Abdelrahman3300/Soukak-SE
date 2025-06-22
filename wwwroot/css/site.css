@@ -1,11 +1,42 @@
+:root {
+    --main-yellow: #ffb800;
+    --main-blue: #b2d8ff;
+    --main-cream: #ffffe3;
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
   html {
     font-size: 16px;
   }
+}
+
+body {
+    background-color: var(--main-cream);
+    margin-bottom: 60px;
+}
+
+.btn-warning,
+.btn-warning:focus,
+.btn-warning:hover {
+    background-color: var(--main-yellow);
+    border-color: var(--main-yellow);
+    color: #222;
+}
+
+.search-filter,
+.breadcrumb-main,
+.servicess {
+    background-color: var(--main-blue);
+}
+
+.page-title,
+.forstores,
+h3 {
+    color: var(--main-yellow);
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
@@ -15,10 +46,6 @@ html {
 html {
   position: relative;
   min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

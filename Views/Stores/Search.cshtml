@@ -36,14 +36,43 @@
 </div>
 
 
-<section class="container search-filter">
-    <div class="col pt-2">
-        <button type="button" class="btn btn-warning-light"> Review </button>
-        <button type="button" class="btn btn-warning-light"> Geographical location </button>
-        <button type="button" class="btn btn-warning-light"> Rating Sorting </button>
-        <button type="button" class="btn btn-warning rounded-0"> Search </button>
-    </div>
-</section>
+
+        <section class="container search-filter">
+            <div class="col pt-2">
+                <form asp-action="Search" asp-controller="Stores" method="get" class="form-inline" id="searchForm">
+                    <div class="input-group mb-2 mr-sm-2">
+                        <input type="text" name="query" class="form-control" placeholder="Search..." />
+                    </div>
+                    <div class="input-group mb-2 mr-sm-2">
+                        <select name="searchType" class="form-control" id="searchTypeSelect">
+                            <option value="Name">Name</option>
+                            <option value="Location">Location</option>
+                            <option value="Category">Category</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-warning rounded-0 mb-2">Search</button>
+                </form>
+
+                @section Scripts {
+                    <script>
+                        document.getElementById('searchForm').addEventListener('submit', function (e) {
+                            var searchType = document.getElementById('searchTypeSelect').value;
+                            if (searchType === 'Name') {
+                                this.setAttribute('action', '@Url.Action("Search", "Stores")');
+                            }
+                            if (searchType === 'Location') {
+                            this.setAttribute('action', '@Url.Action("SearchByLocation", "Stores")');
+                            }
+                            if (searchType === 'Category') {
+                                this.setAttribute('action', '@Url.Action("SearchByCategory", "Stores")');
+                            }
+ 
+                        });
+                    </script>
+                }
+            </div>
+        </section>
+
 
 
 <section class="servicess ">
@@ -60,7 +89,7 @@
                         <img class="img-fluid" src="~/images/services.jpg" alt="">
                         <p tret-center> @item.Name </p>
                         <div class="price row">
-                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn btn-warning col">View</a>
+                            <a asp-action="StoreProfile" asp-route-id="@item.Id" class="btn btn btn-warning col">View</a>
                         </div>
                     </div>
                 </div>

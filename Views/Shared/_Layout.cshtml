@@ -1,8 +1,9 @@
-﻿@{
+﻿
+@{
     // Determine controller and user/store info
     var controller = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLower();
-    string displayName = null;
-    string displayImage = null;
+    string? displayName = null;
+    string? displayImage = null;
 
     if (controller == "home" || controller == "customers")
     {
@@ -27,13 +28,78 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/graduation.styles.css" asp-append-version="true" />
+    <style>
+        :root {
+            --main-yellow: #ffb800;
+            --main-blue: #b2d8ff;
+            --main-cream: #ffffe3;
+        }
+        .navbar-custom {
+            background: linear-gradient(90deg, var(--main-yellow) 0%, var(--main-blue) 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.7rem;
+            letter-spacing: 2px;
+            color: var(--main-cream) !important;
+        }
+        .navbar-nav .nav-link {
+            color: var(--main-cream) !important;
+            font-weight: 500;
+            margin-right: 10px;
+            transition: color 0.2s;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            color: var(--main-yellow) !important;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .navbar-toggler {
+            border-color: var(--main-cream);
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255,255,255,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+        .user-info-box {
+            background: rgba(255,255,255,0.15);
+            border-radius: 30px;
+            padding: 5px 15px 5px 5px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+        .user-info-box img {
+            border: 2px solid var(--main-cream);
+        }
+        .user-info-box span {
+            color: var(--main-cream);
+            margin-left: 8px;
+        }
+        .btn-outline-danger.btn-sm {
+            border-radius: 20px;
+            padding: 2px 16px;
+            font-size: 0.95rem;
+        }
+        body {
+            background-color: var(--main-cream);
+        }
+        .container, .footer {
+            background-color: transparent;
+        }
+        .footer {
+            color: #888;
+        }
+    </style>
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-custom border-bottom mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">graduation</a>
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/graduation-cap.svg" alt="Logo" style="height:32px; margin-right:8px; vertical-align:middle;" />
+                    graduation
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -80,10 +146,12 @@
                     <div class="d-flex align-items-center ms-auto">
                         @if (!string.IsNullOrEmpty(displayName) && !string.IsNullOrEmpty(displayImage))
                         {
-                            <img src="@displayImage" alt="User Icon" style="width:40px; height:40px; object-fit:cover; border-radius:50%; margin-right:10px;">
-                            <span class="fw-bold text-dark">@displayName</span>
+                            <div class="user-info-box me-2">
+                                <img src="@displayImage" alt="User Icon" style="width:40px; height:40px; object-fit:cover; border-radius:50%;">
+                                <span class="fw-bold">@displayName</span>
+                            </div>
                         }
-                        <form asp-area="" asp-controller="Home" asp-action="Logout" method="post" class="ms-3 mb-0">
+                        <form asp-area="" asp-controller="Home" asp-action="Logout" method="post" class="ms-2 mb-0">
                             <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
                         </form>
                     </div>
