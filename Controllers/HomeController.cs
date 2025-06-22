@@ -27,7 +27,7 @@ public class HomeController : Controller
 
     public IActionResult Logout()
     {
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Login", "Customers");
     }
 
     public IActionResult About()
