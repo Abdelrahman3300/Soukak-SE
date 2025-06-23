@@ -2,6 +2,8 @@ using graduation.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
+using System.Net;
+using System.Net.Mail;
 
 namespace graduation.Controllers;
 
@@ -24,6 +26,7 @@ public class HomeController : Controller
         obj.Categories = _context.Categories.ToList();
         return View(obj);
     }
+
 
     public IActionResult Logout()
     {
@@ -51,16 +54,48 @@ public class HomeController : Controller
         return RedirectToAction("Login", "Customers");
     }
 
-    public IActionResult StoreSign()
+    public IActionResult Contact()
     {
-        return RedirectToAction("Login", "Store");
+        return View();
     }
 
-    public IActionResult UserSign()
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Contact(string name, string email, string message)
     {
-        return RedirectToAction("Signup", "Customers");
-    }
-    
+        if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(message))
+        {
+            ModelState.AddModelError("", "All fields are required.");
+            return View();
+        }
 
+        try
+        {
+            var mailMessage = new MailMessage
+            {
+                From = new MailAddress("your-email@example.com"), // Replace with your sender email
+                Subject = "Contact Form Submission",
+                Body = $"Name: {name}\nEmail: {email}\nMessage: {message}",
+                IsBodyHtml = false
+            };
+            mailMessage.To.Add("alaashendy25@gmail.com");
+
+            using (var smtp = new SmtpClient("smtp.example.com", 587)) // Replace with your SMTP server and port
+            {
+                smtp.Credentials = new NetworkCredential("your-email@example.com", "your-email-password"); // Replace with your credentials
+                smtp.EnableSsl = true;
+                await smtp.SendMailAsync(mailMessage);
+            }
+
+            ViewBag.Message = "Your message has been sent successfully.";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error sending contact email.");
+            ModelState.AddModelError("", "There was an error sending your message. Please try again later.");
+        }
+
+        return RedirectToAction("Login", "Customers");
+    }
 
 }

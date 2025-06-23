@@ -21,7 +21,7 @@ namespace graduation.Controllers
         // GET: Customers
         public IActionResult Index()
         {
-            return RedirectToAction("Index", "Products");
+            return RedirectToAction("index", "Products");
         }
 
         // GET: Customers/Details/5

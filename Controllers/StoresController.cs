@@ -170,7 +170,7 @@ namespace graduation.Controllers
             var stores = await _context.Stores
                 .Where(s => (s.Name ?? string.Empty).Contains(searchString) || (s.Description ?? string.Empty).Contains(searchString))
                 .ToListAsync();
-            return View("Index", stores);
+            return View("Search", stores);
         }
 
         public async Task<IActionResult> SearchByCategory(int categoryId)
@@ -178,7 +178,7 @@ namespace graduation.Controllers
             var stores = await _context.Stores
                 .Where(s => s.Category != null && s.Category.Any(c => c.Id == categoryId))
                 .ToListAsync();
-            return View("Index", stores);
+            return View("Search", stores);
         }
 
         public async Task<IActionResult> SearchByLocation(int locationId)
@@ -186,7 +186,7 @@ namespace graduation.Controllers
             var stores = await _context.Stores
                 .Where(s => s.Locations != null && s.Locations.Any(l => l.Id == locationId))
                 .ToListAsync();
-            return View("Index", stores);
+            return View("Search", stores);
         }
 
         // GET: Stores/Login
@@ -231,7 +231,7 @@ namespace graduation.Controllers
             ViewBag.StoreName = store?.Name;
             if (store == null)
             {
-                return NotFound();
+                return View("login");
             }
             return View(store);
         }

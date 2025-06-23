@@ -8,11 +8,15 @@
 
 @section Styles {
     <style>
-        body {
-            font-family: Arial, sans-serif;
+        body, html {
+            height: 100%;
             margin: 0;
             padding: 0;
+        }
+        .dashboard-body {
+            font-family: Arial, sans-serif;
             background-color: #ffffe3;
+            min-height: 100vh;
         }
         .main-container {
             display: flex;
@@ -120,112 +124,112 @@
     </style>
 }
 
-<div style="background-color: #ffb800; height: 50px;"></div>
-<div class="main-container">
-    <section class="content">
-        <div class="table-header">
-            <h1>@storeName - Products List</h1>
-            <button type="button" onclick="openAddForm()" class="add-product-btn">Add Product</button>
-        </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>ID</th>
-                    <th>Description</th>
-                    <th>Price</th>
-                    <th>Category</th>
-                    <th>Image</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-            @foreach (var product in Model)
-            {
-                <tr>
-                    <td>@product.Name</td>
-                    <td>@product.Id</td>
-                    <td>@product.Description</td>
-                    <td>@product.Price.ToString("C")</td>
-                    <td>@product.Category</td>
-                    <td>
-                        @if (!string.IsNullOrEmpty(product.ImageUrl))
-                        {
-                            <img src="@product.ImageUrl" alt="@product.Name" />
-                        }
-                    </td>
-                    <td>
-                        <button type="button" onclick="openEditForm(@product.Id)" class="edit-btn">Edit</button>
-                        <button type="button" onclick="openDeleteForm(@product.Id)" class="delete-btn">Delete</button>
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </section>
+<div class="dashboard-body">
+    <div style="background-color: #ffb800; height: 50px;"></div>
+    <div class="main-container">
+        <section class="content">
+            <div class="table-header">
+                <h1>@storeName - Products List</h1>
+                <button type="button" onclick="openAddForm()" class="add-product-btn">Add Product</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>ID</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Image</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var product in Model)
+                {
+                    <tr>
+                        <td>@product.Name</td>
+                        <td>@product.Id</td>
+                        <td>@product.Description</td>
+                        <td>@product.Price.ToString("C")</td>
+                        <td>@product.Category</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl" alt="@product.Name" />
+                            }
+                        </td>
+                        <td>
+                            <button type="button" onclick="openEditForm(@product.Id)" class="edit-btn">Edit</button>
+                            <button type="button" onclick="openDeleteForm(@product.Id)" class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </section>
+    </div>
+    <div class="popup-overlay" id="overlay"></div>
+    <div class="popup-form" id="popupForm">
+        <h3>Edit Product</h3>
+        <form asp-action="Edit" asp-controller="Products" id="editProductForm" enctype="multipart/form-data">
+            <input type="hidden" id="editProductId" name="Id" />
+            <label for="productName">Name:</label>
+            <input type="text" id="productName" name="Name" value="">
+            <label for="productImage">Change Image:</label>
+            <input type="file" id="productImage" name="Image">
+            <label for="productDesc">Description:</label>
+            <textarea id="productDesc" name="Description" rows="3" placeholder="Enter description"></textarea>
+            <label for="productCategory">Category:</label>
+            <select id="productCategory" name="Category">
+                <option value="T-Shirt">T-Shirt</option>
+                <option value="Suits">Suits</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Jeans">Jeans</option>
+                <option value="Dress">Dress</option>
+                <option value="casual ">casual </option>
+            </select>
+            <button type="submit" onclick="saveChanges()">Save</button>
+            <button type="button" onclick="closeForm()">Cancel</button>
+        </form>
+    </div>
+    <div class="popup-form" id="addForm">
+        <h3>Add Product</h3>
+        <form id="addProductForm" enctype="multipart/form-data" method="post" asp-action="Create" asp-controller="Products">
+            <div class="form-group">
+                <label for="addProductName">Name:</label>
+                <input type="text" id="addProductName" name="Name" placeholder="Enter product name">
+                <label for="addProductPrice">Price:</label>
+                <input type="number" id="addProductPrice" name="Price" placeholder="Enter product price" step="0.01" min="0">
+            </div>
+            <label for="addProductImage">Image:</label>
+            <input type="file" id="addProductImage" name="Image">
+            <label for="addProductCategories">Category:</label>
+            <select id="addProductCategories" name="Categories" multiple>
+                <option value="T-Shirt">T-Shirt</option>
+                <option value="Suits">Suits</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Jeans">Jeans</option>
+                <option value="Dress">Dress</option>
+                <option value="casual ">casual </option>
+            </select>
+            <label for="addProductDesc">Description:</label>
+            <textarea id="addProductDesc" name="Description" rows="3" placeholder="Enter description"></textarea>
+            <button type="submit" onclick="saveProduct()">Add</button>
+            <button type="button" onclick="closeAddForm()">Cancel</button>
+        </form>
+    </div>
+    <div class="popup-overlay" id="deleteOverlay"></div>
+    <div class="popup-form" id="deleteForm">
+        <h3>Are you sure you want to delete this product?</h3>
+        <form id="deleteProductForm" asp-action="Delete" asp-controller="Products" method="post">
+            <input type="hidden" id="deleteProductId" name="id" />
+            <button type="submit">Yes</button>
+            <button type="button" onclick="cancelDelete()">Cancel</button>
+        </form>
+    </div>
+    
 </div>
-<div class="popup-overlay" id="overlay"></div>
-<div class="popup-form" id="popupForm">
-    <h3>Edit Product</h3>
-    <form asp-action="Edit" asp-controller="Products" id="editProductForm" enctype="multipart/form-data">
-        <input type="hidden" id="editProductId" name="Id" />
-        <label for="productName">Name:</label>
-        <input type="text" id="productName" name="Name" value="">
-        <label for="productImage">Change Image:</label>
-        <input type="file" id="productImage" name="Image">
-        <label for="productDesc">Description:</label>
-        <textarea id="productDesc" name="Description" rows="3" placeholder="Enter description"></textarea>
-        <label for="productCategory">Category:</label>
-        <select id="productCategory" name="Category">
-            <option value="T-Shirt">T-Shirt</option>
-            <option value="Suits">Suits</option>
-            <option value="Shoes">Shoes</option>
-            <option value="Jeans">Jeans</option>
-            <option value="Dress">Dress</option>
-            <option value="casual ">casual </option>
-        </select>
-        <button type="submit" onclick="saveChanges()">Save</button>
-        <button type="button" onclick="closeForm()">Cancel</button>
-    </form>
-</div>
-<div class="popup-form" id="addForm">
-    <h3>Add Product</h3>
-    <form id="addProductForm" enctype="multipart/form-data" method="post" asp-action="Create" asp-controller="Products">
-        <div class="form-group">
-            <label for="addProductName">Name:</label>
-            <input type="text" id="addProductName" name="Name" placeholder="Enter product name">
-            <label for="addProductPrice">Price:</label>
-            <input type="number" id="addProductPrice" name="Price" placeholder="Enter product price" step="0.01" min="0">
-        </div>
-        <label for="addProductImage">Image:</label>
-        <input type="file" id="addProductImage" name="Image">
-        <label for="addProductCategories">Category:</label>
-        <select id="addProductCategories" name="Categories" multiple>
-            <option value="T-Shirt">T-Shirt</option>
-            <option value="Suits">Suits</option>
-            <option value="Shoes">Shoes</option>
-            <option value="Jeans">Jeans</option>
-            <option value="Dress">Dress</option>
-            <option value="casual ">casual </option>
-        </select>
-        <label for="addProductDesc">Description:</label>
-        <textarea id="addProductDesc" name="Description" rows="3" placeholder="Enter description"></textarea>
-        <button type="submit" onclick="saveProduct()">Add</button>
-        <button type="button" onclick="closeAddForm()">Cancel</button>
-    </form>
-</div>
-<div class="popup-overlay" id="deleteOverlay"></div>
-<div class="popup-form" id="deleteForm">
-    <h3>Are you sure you want to delete this product?</h3>
-    <form id="deleteProductForm" asp-action="Delete" asp-controller="Products" method="post">
-        <input type="hidden" id="deleteProductId" name="id" />
-        <button type="submit">Yes</button>
-        <button type="button" onclick="cancelDelete()">Cancel</button>
-    </form>
-</div>
-<footer>
-    <p>Footer</p>
-</footer>
 @section Scripts {
     <script>
         let currentEditId = null;
@@ -278,5 +282,3 @@
         }
     </script>
 }
-
-

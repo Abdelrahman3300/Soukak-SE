@@ -1,16 +1,17 @@
 ﻿@model IEnumerable<graduation.Models.Stores>
+@using graduation.Models
+@inject IEnumerable<Categories> Categories
 
 @{
     ViewData["Title"] = "Search";
 }
 
-
 <section class="container my-4">
     <div class="row justify-content-center">
         <div class="col-md-8">
             <form asp-action="Search" asp-controller="Stores" method="get" class="row g-2 align-items-center" id="searchForm">
-                <div class="col-md-6">
-                    <input type="text" name="query" class="form-control" placeholder="Search..." />
+                <div class="col-md-6" id="searchInputContainer">
+                    <input type="text" name="searchString" class="form-control" placeholder="Search..." />
                 </div>
                 <div class="col-md-4">
                     <select name="searchType" class="form-select" id="searchTypeSelect">
@@ -29,6 +30,23 @@
 
 @section Scripts {
     <script>
+        var categories = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Categories.Select(c => new { c.Id, c.Name })));
+        var searchInputContainer = document.getElementById('searchInputContainer');
+        var originalInput = searchInputContainer.innerHTML;
+
+        document.getElementById('searchTypeSelect').addEventListener('change', function () {
+            if (this.value === 'Category') {
+                var selectHtml = '<select name="categoryId" class="form-select">';
+                categories.forEach(function (cat) {
+                    selectHtml += '<option value="' + cat.Id + '">' + cat.Name + '</option>';
+                });
+                selectHtml += '</select>';
+                searchInputContainer.innerHTML = selectHtml;
+            } else {
+                searchInputContainer.innerHTML = originalInput;
+            }
+        });
+
         document.getElementById('searchForm').addEventListener('submit', function (e) {
             var searchType = document.getElementById('searchTypeSelect').value;
             if (searchType === 'Name') {
@@ -57,7 +75,7 @@
                         <div class="card-body d-flex flex-column">
                             <h5 class="card-title text-center">@item.Name</h5>
                             <div class="mt-auto">
-                                <a asp-action="StoreProfile" asp-route-id="@item.Id" class="btn btn-warning w-100">View</a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-warning w-100">View</a>
                             </div>
                         </div>
                     </div>

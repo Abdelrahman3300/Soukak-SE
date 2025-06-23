@@ -5,17 +5,24 @@
     string? displayName = null;
     string? displayImage = null;
 
-    if (controller == "home" || controller == "customers" || ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "Search")
+    var action = ViewContext.RouteData.Values["action"]?.ToString()?.ToLower();
+
+    if ((controller == "home" || controller == "customers" || controller == "products") && action != "login" && action != "signup")
     {
         // Example: get customer info from ViewBag or ViewData
         displayName = ViewBag.CustomerName as string ?? "Customer Name";
         displayImage = ViewBag.CustomerImage as string ?? Url.Content("~/images/customer-default.png");
     }
-    else if (controller == "stores" && ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() != "Search")
+    else if (controller == "stores" && action != "login" && action != "signup")
     {
         // Example: get store info for Search action
         displayName = ViewBag.StoreName as string ?? "Store Name";
         displayImage = ViewBag.StoreImage as string ?? Url.Content("~/images/store-logo.png");
+    }
+    else if (action == "login" || action == "signup")
+    {
+        displayName = null;
+        displayImage = null;
     }
     
 }
@@ -97,9 +104,9 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-custom border-bottom mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <img src="~/images/retail-navigator-logo.svg" alt="Logo" style="height:32px; margin-right:8px; vertical-align:middle;" />
-                    Retail Navigator
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/image/retail-navigator-logo.svg" alt="Logo" style="height:100px; margin-right:-200px;" />
+                    <span style="font-size: 1.5rem; font-weight: bold;">Retail Navigator</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
@@ -107,7 +114,11 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        @if (controller == "home" || controller == "customers")
+                        @if (action == "login" || action == "signup")
+                        {}
+                        else if (controller == "home" || controller == "customers" ||
+                                                (controller == "products" && ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() != "Dashboard") ||
+                                                (controller == "stores" && action =="search"))
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
@@ -119,27 +130,35 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
                             </li>
                         }
-                        else if (controller == "stores")
+                        else if ((controller == "stores" && ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() != "search")||
+                        (controller == "products" && ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "Dashboard"))
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Stores" asp-action="Dashboard">Dashboard</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Customers" asp-action="View">Profile</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Stores" asp-action="storeProfile" asp-route-storeId="@ViewBag.StoreId">Profile</a>
                             </li>
                         }
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="FeedBack">Feedback</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">About</a>
+                        </li>
                     </ul>
-                    <div class="d-flex align-items-center ms-auto">
+                    <div id="byebye" class="d-flex align-items-center ms-auto">
                         @if (!string.IsNullOrEmpty(displayName) && !string.IsNullOrEmpty(displayImage))
                         {
                             <div class="user-info-box me-2">
                                 <img src="@displayImage" alt="User Icon" style="width:40px; height:40px; object-fit:cover; border-radius:50%;">
                                 <span class="fw-bold">@displayName</span>
                             </div>
+                            <form asp-area="" asp-controller="Home" asp-action="Logout" method="post" class="ms-2 mb-0">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                            </form>
                         }
-                        <form asp-area="" asp-controller="Home" asp-action="Logout" method="post" class="ms-2 mb-0">
-                            <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
-                        </form>
+                       
                     </div>
                 </div>
             </div>
@@ -151,11 +170,6 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - Retail - <a asp-area="" asp-controller="Home" asp-action="about">about</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

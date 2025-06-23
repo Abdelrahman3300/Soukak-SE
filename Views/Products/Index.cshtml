@@ -76,6 +76,7 @@
                         <div class="card-body">
                             <h5 class="card-title">@product.Name</h5>
                             <p class="card-text text-muted">@product.Description</p>
+                            <p class="card-text fw-bold text-success mb-0">Price: @product.Price.ToString("C")</p>
                         </div>
                         <div class="card-footer text-center bg-transparent border-0">
                             <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-outline-warning">View Product</a>

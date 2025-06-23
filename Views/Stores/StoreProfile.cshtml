@@ -2,131 +2,222 @@
 
 @{
     ViewData["Title"] = "Store Profile";
+    IEnumerable<dynamic>? products = null;
+    if (Model.Products != null)
+    {
+        products = Model.Products;
+    }
+    else if (ViewBag.Products != null)
+    {
+        products = ViewBag.Products as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+    }
+    var mainColor = "#ffb800";
+    var secondaryColor = "#89cff0"; // baby blue
+    var logoUrl = !string.IsNullOrEmpty(Model.LogoUrl) ? Model.LogoUrl : Url.Content("~/images/default-user.png");
 }
 
-<div class="pt-2">
+<style>
+    body {
+        background: #f8fafd;
+    }
+    .store-profile-card {
+        background: @secondaryColor;
+        border-radius: 2rem;
+        box-shadow: 0 8px 32px rgba(255,184,0,0.13);
+        border: 2px solid #ffe9b3;
+        padding: 2.5rem 2rem;
+        margin-bottom: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+    }
+    .store-logo-wrapper {
+        background: linear-gradient(135deg, @mainColor 60%, @secondaryColor 100%);
+        border-radius: 50%;
+        padding: 8px;
+        margin-bottom: 1.2rem;
+        box-shadow: 0 4px 18px rgba(255,184,0,0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 140px;
+        height: 140px;
+    }
+    .store-logo-img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        background: #fff;
+    }
+    .store-title {
+        color: @mainColor;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+    .store-info-list {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .store-info-item {
+        flex: 1 1 220px;
+        background: #fff8e1;
+        border-radius: 1rem;
+        padding: 1.1rem 1.2rem;
+        border: 1px solid #ffe9b3;
+        min-width: 180px;
+        margin-bottom: 0.5rem;
+        box-shadow: 0 1px 6px rgba(255,184,0,0.07);
+    }
+    .store-label {
+        color: @mainColor;
+        font-weight: 700;
+        font-size: 1.01rem;
+        letter-spacing: 0.5px;
+    }
+    .store-value {
+        color: #222;
+        font-size: 1.09rem;
+        font-weight: 500;
+        margin-left: 0.3rem;
+    }
+    .store-desc-section {
+        background: #fff8e1;
+        border-radius: 1.2rem;
+        border: 1px solid #ffe9b3;
+        padding: 1.5rem 1.2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 6px rgba(255,184,0,0.07);
+    }
+    .store-desc-title {
+        color: @mainColor;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+    .store-desc-text {
+        color: #222;
+        font-size: 1.08rem;
+        margin-bottom: 0;
+    }
+    .my-store-btn {
+        background: @mainColor;
+        color: #fff;
+        border: none;
+        border-radius: 0.7rem;
+        font-weight: 700;
+        padding: 0.7rem 2.2rem;
+        font-size: 1.1rem;
+        margin-top: 1.2rem;
+        transition: background 0.2s, color 0.2s;
+        box-shadow: 0 2px 8px rgba(255,184,0,0.10);
+    }
+    .my-store-btn:hover {
+        background: @secondaryColor;
+        color: @mainColor;
+        border: 2px solid @mainColor;
+    }
+    .products-section {
+        background: #fff;
+        border-radius: 1.5rem;
+        box-shadow: 0 2px 16px rgba(255,184,0,0.10);
+        border: 1px solid #ffe9b3;
+        padding: 2rem 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+    .products-title {
+        color: @mainColor;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+    }
+    .table thead th {
+        background: linear-gradient(90deg, @mainColor 70%, @secondaryColor 100%);
+        color: #fff;
+        font-weight: 700;
+        border: none;
+    }
+    .table td, .table th {
+        vertical-align: middle;
+        border-color: #ffe9b3;
+    }
+    .alert-info {
+        background: #ffe9b3;
+        color: @mainColor;
+        border: 1px solid @mainColor;
+        border-radius: 0.7rem;
+        font-weight: 600;
+        text-align: center;
+    }
+</style>
 
-    <div class="cover">
-        <div class="breadcrumb-main">
-            <div class="container">
-                <div class="breadcrumb-container">
-                    <h1 class="page-title"> Profile </h1>
-                    <ul class="breadcrumb">
-                        <li class="breadcrumb-item">
-                            <a href="javascript:void(0);">
-                                <i class="fa fa-home"></i>
-                            </a>
-                        </li>
-                        <li class="breadcrumb-item">
-                            <a asp-action="Index" asp-controller="Home">
-                                Home
-                            </a>
-                        </li>
-                        <li class="#">
-                            <a href="javascript:void(0);">
-                                Profile
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+<div class="container py-4">
+    <div class="store-profile-card">
+        <div class="store-logo-wrapper">
+            <img src="@logoUrl" class="store-logo-img" alt="Store Logo" />
+        </div>
+        <div class="store-title">@Model.Name</div>
+        <div class="store-info-list">
+            <div class="store-info-item">
+                <span class="store-label">Location:</span>
+                <span class="store-value">@Model.Locations</span>
+            </div>
+            <div class="store-info-item">
+                <span class="store-label">Email:</span>
+                <span class="store-value">@Model.Email</span>
+            </div>
+            <div class="store-info-item">
+                <span class="store-label">Mobile:</span>
+                <span class="store-value">@Model.PhoneNumber</span>
+            </div>
+            <div class="store-info-item">
+                <span class="store-label">Tax Number:</span>
+                <span class="store-value">@Model.TaxNumber</span>
             </div>
         </div>
+        <button type="button" class="my-store-btn">MY Store</button>
     </div>
 
+    <div class="store-desc-section">
+        <div class="store-desc-title">Description Store:</div>
+        <p class="store-desc-text">@Model.Description</p>
+    </div>
+
+    <div class="products-section">
+        <div class="products-title">Products of this Store</div>
+        @if (products != null && products.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in products)
+                        {
+                            <tr>
+                                <td>@product.Id</td>
+                                <td>@product.Name</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info mb-0">No products found for this store.</div>
+        }
+    </div>
 </div>
-
-
-<section class="servicess ">
-    <div class="container profile">
-        <div class="row">
-            <div class="col-xl-6 col-lg-6 col-md-6  mt-1">
-                <div class="text-left">
-                    <p>
-                        <img src="~/images/default-user.png" class="profile-img">
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-xl-6 col-lg-6 col-md-6  mt-1 text-right">
-                <a asp-action="EditStoreProfile" class="btn btn-primary">
-                    <i class="fa fa-pencil" aria-hidden="true"></i>
-                    Edit
-                </a>
-            </div>
-
-            <div class="row mt-3">
-                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
-                    <label>Store Name:</label>
-                    <span>@Model.Name</span>
-                </div>
-
-
-                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
-                    <label>Location:</label>
-                    <span>@Model.Locations</span>
-                </div>
-
-                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
-                    <label>Email:</label>
-                    <span> @Model.Email </span>
-                </div>
-
-                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
-                    <label>Mobile:</label>
-                    <span>@Model.PhoneNumber</span>
-                </div>
-
-                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group mt-2">
-                    <label>Tax Number:</label>
-                    <span>@Model.TaxNumber</span>
-                </div>
-
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section class="container profile-info">
-    <div class="row mt-3">
-        <div class="col-xl-4 col-lg-4 col-md-4  mt-1">
-
-            <div>
-                <button type="button" class="btn btn-warning-light"> View Reviews </button>
-            </div>
-
-            <div>
-                <button type="button" class="btn btn-warning-light"> Availability In Stock </button>
-            </div>
-
-        </div>
-
-        <div class="d-flex col-xl-1 col-lg-1 col-md-2">
-            <div class="vr"></div>
-        </div>
-
-
-        <div class="col-xl-7 col-lg-7 col-md-7  mt-1">
-
-            <div class="form-label-group mt-2">
-                <label>Description Store :</label>
-                <p> @Model.Description </p>
-            </div>
-
-            <div class="row">
-                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group">
-                    <button type="button" class="btn btn-warning-light"> MY Store </button>
-                </div>
-
-                <div class="col-xl-6 col-lg-6 col-md-6 form-label-group rate">
-                    <i class="fa fa-star" aria-hidden="true"></i>
-                    <i class="fa fa-star" aria-hidden="true"></i>
-                    <i class="fa fa-star" aria-hidden="true"></i>
-                    <i class="fa fa-star" aria-hidden="true"></i>
-                    <i class="fa fa-star" aria-hidden="true"></i>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
