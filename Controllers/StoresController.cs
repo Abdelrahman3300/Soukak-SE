@@ -60,14 +60,14 @@ namespace graduation.Controllers
             {
                 newId = _context.Stores.Max(s => s.Id) + 1;
             }
-            stores.Id = newId;
+           
 
             // Only reserve Name, Email, TaxNumber, and Password
             if (ModelState.IsValid)
             {
                 _context.Add(stores);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Dashboard), new { IdStore = stores.Id });
+                return RedirectToAction(nameof(Dashboard), new { IdStore = newId });
             }
             return View(stores);
         }

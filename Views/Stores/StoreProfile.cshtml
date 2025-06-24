@@ -168,7 +168,29 @@
         <div class="store-info-list">
             <div class="store-info-item">
                 <span class="store-label">Location:</span>
-                <span class="store-value">@Model.Locations</span>
+                <span class="store-value">
+                    @if (Model.Locations != null && Model.Locations.Any())
+                    {
+                        <ul style="padding-left: 1.2em; margin-bottom: 0;">
+                            @foreach (var location in Model.Locations)
+                            {
+                                <li>
+                                    @if (!string.IsNullOrEmpty(location.City))
+                                    {
+                                        <a href="@location.City" target="_blank" rel="noopener noreferrer">
+                                            @location.City
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        @location.ToString()
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    }
+                    <a href="@Model.LinkLocation" target="_blank" rel="noopener noreferrer">@Model.LinkLocation</a>
+                </span>
             </div>
             <div class="store-info-item">
                 <span class="store-label">Email:</span>

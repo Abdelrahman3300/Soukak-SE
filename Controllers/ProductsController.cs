@@ -93,7 +93,7 @@ namespace graduation.Controllers
             {
                 return NotFound();
             }
-            return View(products);
+            return View();
         }
 
         // POST: Products/Edit/5
@@ -146,7 +146,7 @@ namespace graduation.Controllers
                 return NotFound();
             }
 
-            return View(products);
+            return View("Dashborad","stores");
         }
 
         // POST: Products/Delete/5
@@ -161,7 +161,7 @@ namespace graduation.Controllers
             }
 
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return View("Dashboard","stores");
         }
 
         private bool ProductsExists(int id)

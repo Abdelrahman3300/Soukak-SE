@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (input.value.trim() === '') {
                     setError(input, 'Store ID is required.');
                 } else if (!/^\d{5}$/.test(input.value.trim())) {
-                    setError(input, 'Store ID must be exactly 5 digits.');
+                    setError(input, 'Tax Number must be exactly 5 digits.');
                 } else {
                     setSuccess(input);
                     isValid = true;

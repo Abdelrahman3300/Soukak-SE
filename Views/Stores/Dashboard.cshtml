@@ -54,7 +54,7 @@
         thead {
             background-color: #f0f0f0;
         }
-        img {
+        #image {
             max-width: 50px;
             height: auto;
         }
@@ -156,7 +156,7 @@
                         <td>
                             @if (!string.IsNullOrEmpty(product.ImageUrl))
                             {
-                                <img src="@product.ImageUrl" alt="@product.Name" />
+                                <img id="image" src="@product.ImageUrl" alt="@product.Name" />
                             }
                         </td>
                         <td>
