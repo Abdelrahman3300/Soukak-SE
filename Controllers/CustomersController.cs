@@ -202,14 +202,14 @@ namespace graduation.Controllers
 
             TempData["CustomerId"] = user.Id;
             TempData["CustomerEmail"] = user.Email;
-            return RedirectToAction("Index", "Customers");
+            return RedirectToAction("Index", "Home");
         }
 
 
         // Returns the Details view with a single Customer's data
         // GET: Customers/View/5
         [HttpGet]
-        [Route("Customers/View/{id:int}")]
+        [Route("Customers/View/{id}")]
         public async Task<IActionResult> View(int id)
         {
             if (!TempData.ContainsKey("CustomerId") || TempData["CustomerId"] == null)
