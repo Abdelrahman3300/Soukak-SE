@@ -65,72 +65,40 @@ namespace graduation.Controllers
         }
 
         // POST: Products/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Description,Price,ImageUrl")] Products products)
+        public async Task<IActionResult> Create([Bind("Name,Description,Price,ImageUrl,IdStore,Category")] Products products)
         {
+          
+      
             if (ModelState.IsValid)
             {
                 _context.Add(products);
                 await _context.SaveChangesAsync();
-                return RedirectToAction("Dashboard", "Stores");
+                // With the following code to pass the store id:
+                return RedirectToAction("Dashboard", "Stores", products.IdStore );
             }
-            return View(products);
+            // Attempt to get the store name and id from the product's navigation property
+
+            return RedirectToAction("Dashboard", "Stores", products.IdStore );
         }
 
-        // GET: Products/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
+        
 
-            var products = await _context.Products.FindAsync(id);
-            if (products == null)
-            {
-                return NotFound();
-            }
-            return View();
-        }
-
-        // POST: Products/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        //Products/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,ImageUrl")] Products products)
-        {
-            if (id != products.Id)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
+        public async Task<IActionResult> Edit([Bind("Id,Name,Description,Price,ImageUrl,IdStore,Category")] Products products)
+        {   
+              
                     _context.Update(products);
                     await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!ProductsExists(products.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(products);
+                    
+                    return RedirectToAction("Dashboard", "Stores", new { products.IdStore });
+               
         }
 
+        
         // GET: Products/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
@@ -146,13 +114,14 @@ namespace graduation.Controllers
                 return NotFound();
             }
 
-            return View("Dashborad","stores");
+            return RedirectToAction("Dashborad","Stores",products.IdStore);
         }
 
         // POST: Products/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
+
         {
             var products = await _context.Products.FindAsync(id);
             if (products != null)
@@ -161,7 +130,7 @@ namespace graduation.Controllers
             }
 
             await _context.SaveChangesAsync();
-            return View("Dashboard","stores");
+            return RedirectToAction("Dashboard","Stores", products.IdStore);
         }
 
         private bool ProductsExists(int id)
@@ -221,7 +190,6 @@ namespace graduation.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RemoveFavourite(int id, int favIndex)
         {
-        
             var customer = await _context.Customers
                 .Include(c => c.favourite)
                 .FirstOrDefaultAsync(); // Replace with actual user identification
@@ -231,11 +199,14 @@ namespace graduation.Controllers
                 return NotFound();
             }
 
-            var productToRemove = customer.favourite?.FirstOrDefault(p => p.Id == id);
-            if (productToRemove != null)
+            if (customer.favourite != null)
             {
-                customer.favourite.Remove(productToRemove);
-                await _context.SaveChangesAsync();
+                var productToRemove = customer.favourite.FirstOrDefault(p => p.Id == id);
+                if (productToRemove != null)
+                {
+                    customer.favourite.Remove(productToRemove);
+                    await _context.SaveChangesAsync();
+                }
             }
 
             // Optionally, you can use favIndex for UI purposes or redirect accordingly

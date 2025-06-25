@@ -54,20 +54,14 @@ namespace graduation.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Signup([Bind("Name,Email,Phone,TaxNumber,Password")] Stores stores)
         {
-            // Auto-generate a unique Id for the new store
-            int newId = 1;
-            if (_context.Stores.Any())
-            {
-                newId = _context.Stores.Max(s => s.Id) + 1;
-            }
-           
+            
 
             // Only reserve Name, Email, TaxNumber, and Password
             if (ModelState.IsValid)
             {
                 _context.Add(stores);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Dashboard), new { IdStore = newId });
+                return RedirectToAction("Dashboard", new { storeId = stores.Id });
             }
             return View(stores);
         }

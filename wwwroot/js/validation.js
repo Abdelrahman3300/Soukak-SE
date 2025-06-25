@@ -79,8 +79,8 @@ document.addEventListener('DOMContentLoaded', () => {
             case 'password':
                 if (input.value.trim() === '') {
                     setError(input, 'Password is required.');
-                } else if (input.value.length < 8) {
-                    setError(input, 'Password must be at least 8 characters.');
+                } else if (input.value.length < 6) {
+                    setError(input, 'Password must be at least 6 characters.');
                 } else {
                     setSuccess(input);
                     isValid = true;

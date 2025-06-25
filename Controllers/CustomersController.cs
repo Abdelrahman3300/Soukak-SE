@@ -207,7 +207,10 @@ namespace graduation.Controllers
 
 
         // Returns the Details view with a single Customer's data
-        public async Task<IActionResult> View(int? id)
+        // GET: Customers/View/5
+        [HttpGet]
+        [Route("Customers/View/{id:int}")]
+        public async Task<IActionResult> View(int id)
         {
             if (!TempData.ContainsKey("CustomerId") || TempData["CustomerId"] == null)
             {
